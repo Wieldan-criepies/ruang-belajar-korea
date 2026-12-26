@@ -7,6 +7,8 @@
   <title>Ruang Belajar Korea</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="materi.js"></script>
+  <script defer src="bedah-materi.js"></script>
+  <script defer src="bedah.js"></script>
   <script defer src="app.js"></script>
   <script defer src="latihan.js"></script>
   <script defer src="ruang-latihan.js"></script>
@@ -16,12 +18,16 @@
   <main id="awal">
     <section class="hero"><div><p class="eyebrow">BELAJAR SEDIKIT DEMI SEDIKIT</p><h1>Bahasa Korea,<br><em>selangkah lebih dekat.</em></h1><p>Pelajari tata bahasa dan budaya dari 60 bab EPS-TOPIK. Pilih bab, pahami contohnya, lalu uji ingatanmu.</p><a class="primary" href="#belajar">Mulai belajar <span>→</span></a><a class="practice-link" href="#latihan">Latihan analisis soal</a></div><div class="hero-card"><span>오늘도 화이팅!</span><strong>오늘의<br>작은 연습이<br>내일의 실력으로.</strong><p>Latihan kecil hari ini membangun kemampuan esok hari.</p><div class="dots">● ● ●</div></div></section>
     <section class="overview"><div><strong>60</strong><span>bab pembelajaran</span></div><div><strong>120</strong><span>pola tata bahasa</span></div><div><strong id="progress-count">0 / 60</strong><span>bab ditandai selesai</span></div></section>
-    <section id="belajar" class="workspace"><div class="section-head"><div><p class="eyebrow">MATERI BELAJAR</p><h2>Pilih babmu</h2><p>Mulai dari dasar atau cari topik yang ingin kamu ulangi.</p></div><label class="search"><span>Cari bab atau pola</span><input id="search" type="search" placeholder="Contoh: 은/는, makanan..."></label></div>
+    <section id="belajar" class="workspace"><div class="section-head"><div><p class="eyebrow">MATERI BELAJAR</p><h2>Pilih babmu</h2><p>Pilih bab, lalu buka bedah pola di bawah contoh kalimat.</p><a href="#pola-tambahan">Lihat pola tambahan dari latihan</a></div><label class="search"><span>Cari bab atau pola</span><input id="search" type="search" placeholder="Contoh: 은/는, makanan..."></label></div>
       <div class="layout"><aside><div class="filters"><button class="filter active" data-filter="all">Semua bab</button><button class="filter" data-filter="1">Jilid 1</button><button class="filter" data-filter="2">Jilid 2</button></div><div id="chapters" class="chapter-list" aria-label="Daftar bab"></div></aside><article id="lesson" class="lesson" aria-live="polite"></article></div>
+    </section>
+    <section id="pola-tambahan" class="workspace">
+      <div class="section-head"><div><h2>Pola tambahan dari latihan</h2><p>Pola dan kosakata tata bahasa yang muncul di set soal tambahanmu.</p></div></div>
+      <div id="supplement" class="lesson grammar-supplement"></div>
     </section>
     <section id="latihan" class="workspace"><div class="section-head"><div><h2>Latihan analisis soal</h2><p>Isi bagian rumpang atau pilih kalimat paling tepat untuk konteksnya. Setelah menjawab, bandingkan alasan untuk keempat pilihan.</p></div></div>
       <div id="practice" class="lesson"></div>
     </section>
-    <section class="note"><h2>Belajar untuk ujian</h2><p>Lengkapi ringkasan bab dan latihan analisis dengan latihan membaca, menyimak audio, dan latihan soal dari sumber resmi.</p><a href="https://epstopik.hrdkorea.or.kr/epstopik/book/std/standardBookList.do?lang=en" target="_blank" rel="noopener">Buka materi resmi HRD Korea ↗</a></section>
+    <section class="note"><h2>Belajar untuk ujian</h2><p>Lengkapi latihan tata bahasa dengan latihan membaca dan menyimak. Urutan pola mengikuti buku EPS-TOPIK edisi revisi 2024. Pembahasan dan soal mini disusun untuk modul ini.</p><a href="https://epstopik.hrdkorea.or.kr/epstopik/book/std/standardBookList.do?lang=en" target="_blank" rel="noopener">Buka materi resmi HRD Korea ↗</a></section>
   </main><footer>Ruang Belajar Korea · Dibuat untuk menemani perjalanan belajarmu</footer>
 </body></html>

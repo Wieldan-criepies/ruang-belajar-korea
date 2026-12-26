@@ -9,3 +9,13 @@
 .practice-review h4 { margin: 0 0 8px; }
 .practice-review li { margin-block: 7px; line-height: 1.5; }
 .practice-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.breakdown { margin-top: 15px; padding-top: 12px; border-top: 1px solid #d8e5d4; }
+.breakdown summary { cursor: pointer; color: #275743; font-weight: 700; }
+.breakdown dl { margin: 15px 0; }
+.breakdown dt { margin-top: 13px; font-weight: 700; }
+.breakdown dd { margin: 3px 0 0; line-height: 1.65; color: #405a4d; }
+.pattern-check { background: white; border: 1px solid #e1ebdf; border-radius: 8px; padding: 12px 16px; }
+.pattern-check h4, .grammar-supplement h3 { margin: 0; }
+.pattern-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.grammar-supplement { min-height: 0; }
