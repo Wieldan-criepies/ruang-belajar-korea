@@ -165,7 +165,7 @@ const patternBreakdowns = {
     "structure": "Predikat + -네요 untuk reaksi atau temuan saat ini. Lampau tetap bisa masuk, seperti 잘했네요.",
     "context": "Cari petunjuk penemuan sekarang, misalnya baru pertama melihat atau baru mendapatkan informasi.",
     "contrast": "넓네요 menyatakan kesan baru. 넓잖아요 mengingatkan sesuatu yang dianggap sudah diketahui.",
-    "prompt": "가: 이 방에 처음 들어와 봐요. 생각보다 ___! / 나: 네, 저도 그렇게 느꼈어요.",
+    "prompt": "가: 이 방은 처음인데, 생각보다 ___! / 나: 네, 저도 그렇게 느꼈어요.",
     "answer": "넓네요",
     "distractor": "넓잖아요",
     "reason": "Pembicara memperoleh kesan baru. -잖아요 biasanya memakai informasi yang sudah dianggap diketahui."
@@ -210,10 +210,10 @@ const patternBreakdowns = {
     "structure": "Dasar V/A + -아서/어서. Untuk pola alasan dasar, akhir kalimat biasanya berupa hasil atau penjelasan.",
     "context": "Cari sebab aktual. Jika klausa berikutnya merupakan instruksi atau ajakan, -(으)니까 sering menjadi pilihan yang diajarkan. Pada ragam nyata sebagian konteks bisa bertumpang tindih.",
     "contrast": "비가 와서 늦었어요 menjelaskan hasil. 비가 오니까 우산을 가져가세요 memberi alasan untuk saran.",
-    "prompt": "추___ 창문을 닫으세요. Pilih pola yang lazim untuk alasan diikuti instruksi.",
-    "answer": "우니까",
-    "distractor": "워서",
-    "reason": "춥다 berubah menjadi 추우- di sini. 추우니까 melandasi instruksi, sedangkan 추워서 lebih lazim diikuti penjelasan hasil."
+    "prompt": "실내 온도가 이미 많이 떨어졌어요. 이렇게 ___ 창문을 닫으세요. (춥다, beri alasan atas instruksi)",
+    "answer": "추우니까",
+    "distractor": "추우면",
+    "reason": "추우니까 memberi alasan berdasarkan fakta yang disebutkan. 추우면 sepenuhnya gramatikal, tetapi mengubah alasan menjadi syarat “kalau dingin”."
   },
   "13a": {
     "structure": "V/A vokal + -ㄹ 거예요, konsonan + -을 거예요. Bentuk lengkap 거예요 berasal dari 것이에요.",
@@ -435,9 +435,9 @@ const patternBreakdowns = {
     "structure": "V + -(으)러 diikuti verba gerak seperti 가다, 오다, 다니다. Dasar akhir ㄹ memakai -러, misalnya 만들러.",
     "context": "Cari tujuan suatu perpindahan. Kalau kegiatan utama bukan gerak, pakai -(으)려고 atau -기 위해 sesuai konteks.",
     "contrast": "배우러 왔어요. 배우려고 매일 복습해요. Kata kerja kedua 복습하다 bukan verba gerak.",
-    "prompt": "직원에게 물어___ 사무실에 왔어요.",
-    "answer": "보러",
-    "distractor": "봐서",
+    "prompt": "아직 답을 몰라요. 직원에게 ___ 사무실에 왔어요. (Tujuannya bertanya.)",
+    "answer": "물어보러",
+    "distractor": "물어봐서",
     "reason": "물어보러 menunjukkan tujuan datang. 물어봐서 menyatakan alasan atau urutan yang tidak sesuai konteks."
   },
   "25b": {
@@ -667,7 +667,7 @@ const patternBreakdowns = {
   },
   "38a": {
     "structure": "V + -(으)면서 untuk dua tindakan bersamaan. Pada pemakaian ini pelaku tindakan biasanya sama.",
-    "context": "Periksa apakah tindakan dilakukan sambil melakukan yang lain atau terjadi berurutan.",
+    "context": "Untuk makna “sambil”, cari dua tindakan yang bertumpang tindih dan biasanya dilakukan orang yang sama. Untuk dua pelaku yang menjalani aktivitas berbeda pada saat yang sama, -는 동안 lebih tepat. -(으)면서 juga dapat menyatakan kontras seperti 알면서 왜 물어요?.",
     "contrast": "설명서를 읽으면서 메모해요 terjadi bersamaan. 읽다가 메모해요 mengalihkan fokus dari aktivitas pertama saat sedang berlangsung.",
     "prompt": "작업하는 직원에게 동시에 통화하지 말라고 합니다. ___ 통화하지 마세요.",
     "answer": "작업하면서",
@@ -972,13 +972,13 @@ const patternBreakdowns = {
     "reason": "Tujuan memakai dasar 사- + 기 위해. Rencana besok dinyatakan dengan 갈 거예요."
   },
   "55a": {
-    "structure": "V-는 대로 bisa berarti “begitu A terjadi” atau “sesuai yang dilakukan”. Untuk arti sesuai, ada juga V-(으)ㄴ 대로 pada tindakan selesai dan N대로 tanpa spasi.",
-    "context": "Cari petunjuk 바로 atau permintaan untuk segera bertindak. Jika menurut petunjuk atau contoh, cari bentuk seperti 본 대로 atau 설명서대로.",
-    "contrast": "도착하는 대로 연락하세요 = hubungi begitu tiba. 배운 대로 하세요 = lakukan seperti yang sudah dipelajari.",
-    "prompt": "소식을 듣고 시간이 지나기 전에 바로 알려 주세요. 소식을 ___ 알려 주세요.",
-    "answer": "듣는 대로",
-    "distractor": "들을 대로",
-    "reason": "듣는 대로 cocok untuk pemicu langsung. 들을 대로 tidak membentuk makna “begitu dengar” di sini."
+    "structure": "Untuk arti “sesuai”, gunakan V-는 대로 untuk acuan kini/berulang, V-(으)ㄴ 대로 untuk tindakan yang sudah terjadi, A-(으)ㄴ 대로 untuk keadaan, atau N대로. Pada arti waktu, gunakan V-는 대로.",
+    "context": "Di Bab 55 HRD Korea, fungsi utama yang dipelajari adalah kesesuaian. Cari contoh, petunjuk, atau keadaan yang menjadi acuan. Jika B menunggu A sebagai pemicu waktu, barulah baca “begitu”.",
+    "contrast": "설명한 대로 하세요 = lakukan seperti yang dijelaskan. 설명이 끝나는 대로 시작하세요 = mulai begitu penjelasan selesai. Penggunaan pertama membandingkan cara; penggunaan kedua mengatur kapan memulai.",
+    "prompt": "어제 교육에서 배운 순서와 똑같이 작업해야 합니다. 어제 배운 ___ 작업하세요.",
+    "answer": "대로",
+    "distractor": "뒤에",
+    "reason": "배운 대로 menyalin urutan yang diajarkan. 배운 뒤에 hanya berarti setelah belajar, tanpa menyatakan bahwa urutannya sama."
   },
   "55b": {
     "structure": "V/A + -(으)ㄹ 테니까 mengaitkan niat atau perkiraan pembicara dengan saran atau permintaan berikutnya. N-일 테니까.",
@@ -1054,7 +1054,7 @@ const patternBreakdowns = {
   },
   "59b": {
     "structure": "V kini -는지, A kini -(으)ㄴ지, N-인지. Bentuk lampau -았/었는지, masa depan -(으)ㄹ지. Akhiran ini ditulis menempel.",
-    "context": "Cari kata tanya yang tertanam atau dua kemungkinan setelah verba seperti 알다, 모르다, 확인하다.",
+    "context": "Cari pertanyaan di dalam kalimat setelah verba seperti 알다, 모르다, 확인하다 atau ungkapan 궁금하다. Tidak perlu ada ujaran orang lain yang dikutip. Jika yang ditanyakan lama waktu sejak kejadian, gunakan -(으)ㄴ 지 dengan spasi.",
     "contrast": "언제 입사했는지 알아요? bertanya kapan diterima kerja. 입사한 지 1년 됐어요 mengukur durasi sejak diterima.",
     "prompt": "그 사람이 어느 부서에서 ___ 확인해 주세요.",
     "answer": "일하는지",
@@ -1063,7 +1063,7 @@ const patternBreakdowns = {
   },
   "60a": {
     "structure": "V-는 바람에 menyatakan sebab yang biasanya tak diharapkan, dengan akibat negatif. Dalam bentuk yang diajarkan, gunakan dasar + -는 meski akibatnya lampau.",
-    "context": "Peristiwa penyebab bisa berbeda subjek dari yang terdampak. Untuk laporan sebab netral, -기 때문에 lebih fleksibel. -는 통에 menyoroti gangguan atau keadaan kacau.",
+    "context": "Ini lazim untuk gangguan nyata dengan dampak yang diperlakukan sebagai sudah terjadi atau pasti, sering negatif. Bentuk seperti 취소될 것 같아요 menyatakan dugaan yang belum pasti. Untuk dugaan semacam itu, -아서/어서 lebih alami. Subjek penyebab boleh berbeda dari pihak yang terdampak.",
     "contrast": "차가 고장 나는 바람에 늦었어요. 차가 고장 났기 때문에 늦었어요. Bedanya terletak pada pola bentuk dan nuansa akibat gangguan.",
     "prompt": "버스가 갑자기 ___ 저는 회의에 못 갔어요. (멈추다)",
     "answer": "멈추는 바람에",

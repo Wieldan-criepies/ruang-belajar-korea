@@ -782,7 +782,7 @@ const chapters = [
     "grammar": [
       {
         "form": "-(으)면서",
-        "meaning": "Dua tindakan berlangsung bersamaan oleh subjek yang sama.",
+        "meaning": "Menyatakan tindakan bersamaan, biasanya oleh pelaku yang sama. Bentuk ini juga dapat membandingkan perilaku atau keadaan yang bertentangan.",
         "korean": "설명서를 읽으면서 메모해요.",
         "translation": "Saya mencatat sambil membaca panduan."
       },
@@ -1097,7 +1097,7 @@ const chapters = [
     "grammar": [
       {
         "form": "-았더니/었더니",
-        "meaning": "Menyatakan hasil atau temuan setelah tindakan lampau.",
+        "meaning": "Menyatakan temuan atau akibat setelah suatu tindakan yang sudah terjadi. Dalam pola pengalaman langsung, tindakan awal biasanya dilakukan pembicara.",
         "korean": "문을 열었더니 안이 조용했어요.",
         "translation": "Saat saya membuka pintu, ternyata di dalam sepi."
       },
@@ -1124,7 +1124,7 @@ const chapters = [
       },
       {
         "form": "-기 위해",
-        "meaning": "Menjelaskan tujuan tindakan, “agar/untuk”.",
+        "meaning": "Menyatakan tujuan. Bentuk V-기 위해(서) mengantar tindakan tujuan, sedangkan N을/를 위해(서) menyebut sasaran atau pihak yang dituju.",
         "korean": "한국어를 배우기 위해 매일 읽어요.",
         "translation": "Saya membaca setiap hari untuk belajar bahasa Korea."
       }
@@ -1138,10 +1138,10 @@ const chapters = [
     "title": "Perlengkapan pelindung",
     "grammar": [
       {
-        "form": "-는 대로",
-        "meaning": "Melakukan aksi berikut segera begitu tindakan pertama terjadi.",
-        "korean": "도착하는 대로 연락할게요.",
-        "translation": "Begitu tiba, saya akan menghubungi kamu."
+        "form": "-는/(으)ㄴ 대로",
+        "meaning": "Melakukan sesuatu sesuai tindakan, contoh, petunjuk, atau keadaan yang menjadi acuan. Bentuk V-는 대로 juga mempunyai fungsi waktu.",
+        "korean": "기사님이 알려 준 대로 필터를 교체했어요.",
+        "translation": "Saya mengganti filter sesuai petunjuk teknisi."
       },
       {
         "form": "-(으)ㄹ 테니까",
@@ -1244,7 +1244,7 @@ const chapters = [
     "grammar": [
       {
         "form": "-는 바람에",
-        "meaning": "Menyatakan penyebab tak terduga, lazimnya dengan akibat buruk.",
+        "meaning": "Menyatakan sebab yang biasanya tidak diharapkan dan dampak yang diperlakukan sebagai nyata, lazimnya merugikan.",
         "korean": "휴대폰을 잃어버리는 바람에 연락을 못 했어요.",
         "translation": "Karena kehilangan ponsel, saya gagal menghubungimu."
       },

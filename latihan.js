@@ -3,7 +3,7 @@ const practiceQuestions = [
     "group": "Bentuk dan tujuan",
     "model": "보고서를 내일까지 마무리하겠습니다.",
     "rule": "Tekad atau kesediaan dari pembicara. Dalam pertanyaan seperti 도와주시겠어요?, bentuk ini juga dipakai untuk meminta kesediaan lawan bicara.",
-    "prompt": "가: 누가 이 보고서를 마무리하겠어요? / 나: 제가 내일까지 ______.",
+    "prompt": "가: 이 보고서는 내일까지 마무리해야 합니다. 누가 맡을 수 있습니까? / 나: 제가 내일까지 ______.",
     "correct": 1,
     "options": [
       {
@@ -228,7 +228,7 @@ const practiceQuestions = [
     "group": "Waktu dan sebab",
     "model": "직원이 점검하는 동안 기다렸어요.",
     "rule": "V-는 동안(에) menandai kejadian yang berlangsung dalam rentang kegiatan lain. Subjek di kedua klausa bisa berbeda. Waktu keseluruhan biasa terbaca dari predikat utama.",
-    "prompt": "기사가 20분 동안 장비를 점검했고, 그 시간에 손님은 밖에서 기다렸습니다. 장비를 ______ 손님은 밖에서 기다렸어요.",
+    "prompt": "기사가 20분 동안 장비를 점검했고, 그 시간에 손님은 밖에서 기다렸습니다. 기사가 장비를 ______ 손님은 밖에서 기다렸어요.",
     "correct": 0,
     "options": [
       {
@@ -369,8 +369,8 @@ const practiceQuestions = [
         "reason": "Menunjukkan kesan awal kemudian berubah atau terputus, namun tidak ada perubahan semacam itu."
       },
       {
-        "label": "컵니까",
-        "reason": "Pertanyaan formal “apakah besar?” bukan pengantar yang tepat untuk kalimat dengan tawaran yang sama."
+        "label": "큽니까",
+        "reason": "큽니까? adalah pertanyaan formal yang sah dari 크다. Rumpang ini meminta kesan visual sebagai konteks sebelum tawaran, sehingga pertanyaan penuh tidak cocok di posisi ini."
       }
     ]
   },
@@ -458,7 +458,7 @@ const practiceQuestions = [
     "options": [
       {
         "label": "막혔잖아요",
-        "reason": "Mengandaikan lawan bicara sudah tahu kemacetan. Tidak ada petunjuk bahwa ia sudah tahu."
+        "reason": "막혔잖아요 bisa tepat jika lawan bicara sudah tahu soal kemacetan. Dalam dialog ini A baru meminta alasan, sehingga -거든요 lebih wajar."
       },
       {
         "label": "막혔거든요",
@@ -503,7 +503,7 @@ const practiceQuestions = [
     "group": "Dialog dan konteks",
     "model": "버튼을 눌러도 화면이 켜지지 않았어요.",
     "rule": "-아/어도 menunjukkan hasil tetap berlaku meski kondisi tertentu terjadi. 누르다 menjadi 눌러. -더라도 cocok pula untuk konsesi, dengan nuansa pengandaian bergantung konteks.",
-    "prompt": "버튼을 여러 번 눌렀지만 화면은 계속 꺼져 있었습니다. 버튼을 여러 번 ______ 화면이 켜지지 않았어요.",
+    "prompt": "버튼을 여러 번 눌렀지만 화면은 계속 꺼져 있었습니다. Afirmasi hasil yang tetap sama meskipun tombol ditekan. 버튼을 여러 번 ______ 화면이 켜지지 않았어요.",
     "correct": 3,
     "options": [
       {
@@ -516,7 +516,7 @@ const practiceQuestions = [
       },
       {
         "label": "누르니까",
-        "reason": "Menjadikan menekan tombol sebagai sebab layar tidak hidup. Konteks menyatakan layar tetap mati meski ditekan."
+        "reason": "누르니까 dapat gramatikal saat mengantar temuan setelah menekan tombol. Di sini yang diminta adalah konsesi: beberapa percobaan tidak mengubah hasil."
       },
       {
         "label": "눌러도",
@@ -558,7 +558,7 @@ const practiceQuestions = [
     "options": [
       {
         "label": "배식대",
-        "reason": "Tempat membagikan atau mengambil makanan sebelum makan."
+        "reason": "배식대 ialah meja untuk penyajian atau pembagian makanan. Petunjuk ini menyebut 반납, yaitu mengembalikan nampan."
       },
       {
         "label": "퇴식구",

@@ -80,7 +80,7 @@ const grammarRules = {
     "first": "single",
     "second": "free",
     "ending": "B",
-    "note": "Sekadar mengganti intonasi bisa mengubah 가요 menjadi pertanyaan. 가요 juga bisa mengajak. Ajektiva keadaan tidak otomatis menjadi instruksi."
+    "note": "Sekadar mengganti intonasi bisa mengubah 가요 menjadi pertanyaan. 가요 juga bisa mengajak. Adjektiva keadaan tidak otomatis menjadi instruksi."
   },
   "4b": {
     "functions": [
@@ -326,9 +326,9 @@ const grammarRules = {
     "attachment": "V/A",
     "subject": "hear",
     "first": "bare",
-    "second": "request",
+    "second": "honorific",
     "ending": "C",
-    "note": "Instruksi memakai verba yang dapat dilakukan. Dalam 바쁘세요?, -세요 berfungsi sebagai penghormatan atau pertanyaan, bukan perintah."
+    "note": "Dalam fungsi instruksi, -세요 meminta tindakan sekarang atau nanti. 바쁘세요? dan 오셨어요? menunjukkan penggunaan -시- pada pertanyaan atau pernyataan hormat dengan acuan waktu berbeda."
   },
   "15a": {
     "functions": [
@@ -587,8 +587,8 @@ const grammarRules = {
     "subject": "either",
     "first": "broad",
     "second": "free",
-    "ending": "R",
-    "note": "-았/었기 때문에 boleh. Dalam soal dasar, untuk alasan yang langsung diikuti saran/perintah, -(으)니까 sering lebih wajar. Pilih dari konteks, karena urutan dengan -기 때문에 tidak otomatis tak gramatikal."
+    "ending": "F",
+    "note": "-았/었기 때문에 boleh. Perintah atau ajakan tidak otomatis salah secara gramatikal. Dalam dialog soal dasar, -(으)니까 sering lebih idiomatis untuk alasan yang langsung mengantar instruksi. Cari ragam dan tujuan dialog."
   },
   "26a": {
     "functions": [
@@ -698,8 +698,8 @@ const grammarRules = {
   },
   "30b": {
     "functions": [
-      "Menilai kemudahan/kesulitan",
-      "menunjukkan kecenderungan suatu hasil"
+      "Menilai suatu tindakan mudah atau sulit dilakukan",
+      "Menunjukkan hasil yang mudah terjadi dengan -기 쉽다"
     ],
     "attachment": "V",
     "subject": "noun",
@@ -859,7 +859,7 @@ const grammarRules = {
     "first": "broad",
     "second": "free",
     "ending": "B",
-    "note": "눌러도 안 됐어요 bisa menggambarkan percobaan lampau. 늦어도 꼭 오세요 dapat mengantar instruksi. Cek bentuk -았/었어도 apabila keadaan lampau perlu dinyatakan."
+    "note": "A bisa memuat -았/었- dalam bentuk seperti 늦었어도 bila waktunya sudah lampau. Gunakan -아/어도 untuk keadaan nyata maupun kemungkinan; -더라도 kerap menekankan pengandaian."
   },
   "37b": {
     "functions": [
@@ -883,7 +883,7 @@ const grammarRules = {
     "first": "bare",
     "second": "free",
     "ending": "B",
-    "note": "작업하면서 통화하지 마세요 sah. Pekerja adalah orang yang juga diminta tidak menelepon. Untuk dua pelaku berbeda, -는 동안 sering lebih sesuai."
+    "note": "Pada fungsi sambil, satu orang biasanya melakukan dua kegiatan. Pada fungsi kontras seperti 알면서 왜 물어요?, yang diuji ialah pertentangan antara tahu dan masih bertanya. Untuk dua pelaku berbeda yang kegiatannya tumpang tindih, pilih -는 동안."
   },
   "38b": {
     "functions": [
@@ -1153,9 +1153,9 @@ const grammarRules = {
     "attachment": "V",
     "subject": "same",
     "first": "bare",
-    "second": "free",
+    "second": "reported",
     "ending": "X",
-    "note": "Dalam pola ujian, larangan dan ajakan di klausa hasil dihindari. Jangan memasang -았/었- atau -겠- sebelum -느라고. B bisa lampau atau akan terhalang sesuai konteks."
+    "note": "Untuk pola ujian, subjek A dan B sama, dan A tidak menerima -았/었- atau -겠-. B melaporkan akibat atau usaha. Perintah dan ajakan tidak dipakai dalam konstruksi standar ini."
   },
   "50a": {
     "functions": [
@@ -1210,7 +1210,7 @@ const grammarRules = {
     "attachment": "V",
     "subject": "exp",
     "first": "regret",
-    "second": "retrospective",
+    "second": "regretResult",
     "ending": "Q",
     "note": "Bentuk -았/었- merupakan bagian pola. 잊었어요 dapat menjelaskan apa yang membuat tindakan terlewat. Untuk kebutuhan saat ini, pilih 해야겠어요."
   },
@@ -1231,10 +1231,10 @@ const grammarRules = {
     ],
     "attachment": "V",
     "subject": "observe",
-    "first": "retrospective",
-    "second": "retrospective",
+    "first": "priorEvent",
+    "second": "observedResult",
     "ending": "R",
-    "note": "Coba bedakan pengalaman langsung dari sebab umum. Gunakan 확인했더니 untuk melaporkan hasil, 확인하면 atau 확인해 보면 untuk hasil yang masih diuji."
+    "note": "-았/었- adalah bagian pola ini. Untuk kegiatan yang belum dicoba, 확인해 보면 cocok untuk dugaan hasil. -더니 lebih lazim saat menghubungkan pengamatan tentang pihak lain atau keadaan luar dengan perkembangan berikut."
   },
   "53b": {
     "functions": [
@@ -1274,16 +1274,16 @@ const grammarRules = {
   },
   "55a": {
     "functions": [
-      "Segera setelah",
-      "sama seperti",
-      "setiap kali sesuai kesempatan"
+      "Melakukan sesuai contoh, petunjuk, atau keadaan",
+      "Bertindak segera setelah peristiwa pemicu",
+      "Melakukan sesuatu setiap ada kesempatan"
     ],
     "attachment": "V/A/N",
     "subject": "either",
     "first": "daero",
     "second": "free",
     "ending": "B",
-    "note": "Baca aturan per fungsi di bawah. Bentuk -는 대로 terpisah. N대로 pada arti “sesuai N” menempel."
+    "note": "Dalam buku HRD Korea, pembahasan utamanya adalah kesesuaian. Lihat rincian di bawah untuk jenis kata, waktu, dan batasan tiap fungsi."
   },
   "55b": {
     "functions": [
@@ -1313,11 +1313,11 @@ const grammarRules = {
       "Tindakan kedua segera sesudah pemicu pertama"
     ],
     "attachment": "V",
-    "subject": "sequence",
+    "subject": "either",
     "first": "bare",
     "second": "free",
     "ending": "B",
-    "note": "Akhiran lampau biasanya hanya di B: 도착하자마자 전화했어요. 도착하자마자 전화하세요 juga sah."
+    "note": "Kedua subjek boleh sama atau berbeda. A memakai dasar V tanpa -았/었- atau -겠-; B membawa waktu. Untuk melaporkan satu kejadian lampau yang langsung diikuti kejadian berikutnya, -자마자 lebih alami daripada -는 대로 bermakna “begitu”."
   },
   "57a": {
     "functions": [
@@ -1384,11 +1384,11 @@ const grammarRules = {
       "hal yang ingin diketahui atau dipastikan"
     ],
     "attachment": "V/A/N",
-    "subject": "quote",
-    "first": "quote",
+    "subject": "embedded",
+    "first": "embedded",
     "second": "free",
     "ending": "B",
-    "note": "갔는지, 가는지, 갈지 membedakan waktu relatif pertanyaan. 물어보세요 sah sebagai perintah pada predikat utama."
+    "note": "Yang tertanam ialah pertanyaan atau hal yang belum diketahui. -는지 tidak harus mengikuti ujaran orang lain. Pertanyaan tentang durasi sejak peristiwa memakai bentuk terpisah -(으)ㄴ 지."
   },
   "60a": {
     "functions": [
@@ -1398,9 +1398,9 @@ const grammarRules = {
     "attachment": "V",
     "subject": "either",
     "first": "bare",
-    "second": "free",
+    "second": "realized",
     "ending": "X",
-    "note": "B pada contoh inti lazim melaporkan akibat nyata, sering lampau. Untuk prediksi masa depan, -(으)면 atau -기 때문에 sering lebih wajar bila hasil belum terjadi."
+    "note": "Akibat lazimnya sudah terjadi dan dipandang nyata. Jangan memakai pola ini untuk semata-mata menduga akibat yang belum pasti. Jika akibatnya baru perkiraan, pertimbangkan -아서/어서."
   },
   "60b": {
     "functions": [
@@ -1432,8 +1432,8 @@ const grammarRules = {
     "subject": "same",
     "first": "bare",
     "second": "free",
-    "ending": "R",
-    "note": "Jangan masukkan -았/었- atau -겠- sebelum -고자. Dalam soal dasar, jawaban sering berupa pernyataan tindakan utama, bukan perintah/ajakan. Untuk menyampaikan instruksi demi suatu tujuan, -기 위해(서) lebih netral."
+    "ending": "X",
+    "note": "Pada pola tujuan formal yang diajarkan, subjek A dan B biasanya sama. Jangan memakai -았/었- atau -겠- sebelum -고자. Hindari menggabungkannya dengan perintah atau ajakan langsung; -기 위해(서) lebih fleksibel."
   },
   "x2": {
     "functions": [

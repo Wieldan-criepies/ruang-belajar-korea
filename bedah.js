@@ -25,6 +25,7 @@ const grammarLabels = {
     noun: 'Pelaku kegiatan ditentukan di dalam frasa; tidak wajib sama dengan subjek kalimat utama.',
     question: 'Subjek bergantung fungsi: pembicara saat menawarkan diri, kedua pihak saat mengajak, atau pihak yang ditanya/diduga.',
     quote: 'Pelaku atau subjek di dalam isi ujaran bisa berbeda dari orang yang melaporkannya.',
+    embedded: 'Subjek pertanyaan tertanam boleh berbeda dari subjek kalimat utama. Yang bekerja dan yang memastikan tempat kerjanya bisa dua orang berbeda.',
     inclusive: 'Ajakan biasanya mencakup pembicara dan lawan bicara.',
     causeS: 'Orang yang mengarahkan atau menyebabkan bisa berbeda dari pelaku tindakan atau pihak yang mengalami hasil.',
     observe: 'Bedakan siapa yang mengalami peristiwa dan siapa yang mengamatinya; lihat catatan untuk fungsi ini.',
@@ -48,27 +49,43 @@ const grammarLabels = {
     inf: 'Perubahan bentuk ini tidak menentukan waktu; akhiran setelahnya yang menentukan.',
     retrospective: 'Berorientasi pada kejadian atau pengamatan sebelumnya. Pilih bentuk lampau sesuai fungsi; lihat contoh di kartu.',
     quote: 'Isi kutipan atau dugaan dapat memiliki waktu sendiri. Gunakan bentuk lampau, kini, atau rencana yang tepat sesuai isi.',
+    embedded: 'Waktu ada di dalam pertanyaan: 일하는지 untuk kini/kebiasaan, 일했는지 untuk lampau, 일할지 untuk kemungkinan mendatang.',
     modal: '-겠- sendiri dapat menyatakan modalitas seperti tekad atau dugaan. Gabungan -았/었겠- bisa menduga peristiwa lampau.',
     worry: 'Bentuk -(으)ㄹ menunjuk dugaan, kekhawatiran, atau peristiwa yang diproyeksikan. Bentuk -았/었을 dapat dipakai untuk dugaan tentang masa lampau.',
     regret: 'Bentuk lampau adalah bagian dari konstruksi penyesalan. Saat membicarakan kewajiban sekarang, gunakan bentuk lain.',
     wish: 'Bentuk -(으)면 dan -았/었으면 dapat menyampaikan harapan. -았/었- di sini tidak otomatis berarti peristiwa sudah terjadi.',
-    daero: 'Pisahkan fungsi “begitu” dari “sesuai”. Fungsi waktu memakai V-는 대로; fungsi kesesuaian juga menerima bentuk pewatas selesai.'
+    daero: 'Pisahkan fungsi “begitu” dari “sesuai”. Fungsi waktu memakai V-는 대로; fungsi kesesuaian juga menerima bentuk pewatas selesai.',
+    reported: 'Klausa kedua menyatakan dampak nyata, usaha, atau kegiatan yang terhalang. Waktunya mengikuti konteks; bentuk lampau lazim saat melaporkan apa yang tidak sempat dilakukan.',
+    realized: 'Biasanya memaparkan hasil nyata, sering lampau. Predikat kini dapat menggambarkan dampak yang masih berlangsung. Untuk hasil masa depan yang baru diduga, gunakan penghubung lain.',
+    priorEvent: 'Pada pola -았/었더니, penanda -았/었- adalah bagian bentuk. Tindakan awal sudah dilakukan relatif terhadap hasil.',
+    observedResult: 'Klausa akhir menyatakan hasil atau temuan. Waktu dibaca dari konteks dan predikat akhir; bentuk ini tidak digunakan sebagai instruksi langsung.',
+    regretResult: 'Klausa lanjutan, jika ada, sering menjelaskan kegagalan atau keadaan sekarang. 했는데 dapat mengakhiri ujaran jika konsekuensinya dipahami.',
+    honorific: 'Pada instruksi, tindakan diminta sekarang atau nanti. Jika bentuknya pertanyaan atau pernyataan hormat, waktu ditentukan oleh konjugasi, seperti 오셨어요 untuk lampau.'
   },
   ending: {
     B: 'Bisa diikuti perintah atau ajakan yang sesuai konteks. Periksa apakah pelaku bisa melakukan tindakan yang diminta.',
     Q: 'Dalam fungsi ini, bentuk yang ditampilkan lazimnya pernyataan atau pertanyaan. Untuk memerintah atau mengajak, pilih akhiran yang sesuai.',
     C: 'Bisa menyampaikan permintaan, ajakan, atau larangan sesuai bentuk yang dijelaskan di catatan. Cek apakah bentuknya instruksi langsung atau hanya berfungsi sebagai instruksi dalam dialog.',
     X: 'Perintah dan ajakan langsung bukan pasangan lazim untuk fungsi ini.',
-    R: 'Perintah atau ajakan bukan pasangan utama dalam pola soal. Jika maksudnya memberi instruksi, cek alternatif di catatan.'
+    R: 'Lazimnya dipakai untuk pernyataan atau penjelasan dalam fungsi ini. Gunakan catatan untuk membedakan batasan bentuk dari pilihan yang lebih alami.',
+    F: 'Tidak dilarang secara mutlak. Untuk alasan yang mengantar instruksi langsung, -(으)니까 sering lebih alami dalam dialog.'
   }
+};
+
+const grammarReferences = {
+  '25b': [['NIKL · Perbandingan -느라고 dan -기 때문에', 'https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=305840']],
+  '49b': [['NIKL · Batasan subjek, waktu, dan modus -느라고', 'https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=305840']],
+  '55a': [['HRD Korea · Bab 55, pola kesesuaian, hlm. 258', 'https://www.hrdkorea.or.kr/download/epstopik/EPS-TOPIK-8.pdf#page=23'], ['NIKL · Arti dan penggunaan 대로', 'https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=48415']],
+  '60a': [['NIKL · -는 바람에 dan akibat yang masih dugaan', 'https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=308632']],
+  'x1': [['Busan University of Foreign Studies · Batasan -고자', 'https://kocw-n.xcache.kinxcdn.com/data/document/2023/bufs/choyungyeong0227/7-1.pdf#page=2']]
 };
 
 function renderRuleTable(rule) {
   const rows = [
     ['Jenis kata', grammarLabels.attachment[rule.attachment]],
     ['Subjek', grammarLabels.subject[rule.subject]],
-    ['Klausa 1 / dasar pola', grammarLabels.time[rule.first]],
-    ['Klausa 2 / predikat akhir', grammarLabels.time[rule.second]],
+    ['Waktu · bentuk yang dipelajari', grammarLabels.time[rule.first]],
+    ['Waktu · predikat utama', grammarLabels.time[rule.second]],
     ['Perintah atau ajakan', grammarLabels.ending[rule.ending]]
   ];
   return `
@@ -82,22 +99,22 @@ function renderDaero() {
   return `
     <div class="daero-functions">
       <h4>Memilih fungsi 대로</h4>
-      <h5>1. Begitu A terjadi · V-는 대로</h5>
-      <p lang="ko">자료가 도착하는 대로 제가 검토할게요.</p>
-      <p>Begitu dokumen sampai, saya akan memeriksanya. Subjek A adalah dokumen, subjek B adalah saya. Jangan tambahkan -았/었- atau -겠- pada pemicu A. B bisa berisi kebiasaan, rencana, instruksi, atau ajakan. Narasi lampau satu kali sering lebih jelas dengan -자마자, misalnya <span lang="ko">자료가 도착하자마자 검토했어요</span>.</p>
-      <h5>2. Sesuai apa yang dilakukan, dilihat, atau ditulis</h5>
+      <h5>1. Sesuai acuan · fokus Bab 55</h5>
       <p lang="ko">제가 보여 주는 대로 하세요. 어제 배운 대로 했어요. 설명서대로 설치할 거예요.</p>
-      <p>Ikuti yang sedang diperagakan, yang telah dipelajari, atau petunjuk. V-는 대로 memakai acuan berlangsung atau rutin; V-(으)ㄴ 대로 memakai acuan yang sudah dilakukan. N대로 menempel pada nomina. Pelaku boleh berbeda. B bisa lampau, mendatang, perintah, atau ajakan.</p>
+      <p>V-는 대로 memakai acuan berlangsung atau rutin. V-(으)ㄴ 대로 memakai acuan yang sudah dilakukan. A-(으)ㄴ 대로 juga bisa berarti bertindak sesuai keadaan, misalnya <span lang="ko">방이 좁으면 좁은 대로 공간을 활용해요</span>. N대로 menempel. Pelaku boleh berbeda. B bisa lampau, mendatang, perintah, atau ajakan.</p>
+      <h5>2. Begitu A terjadi · V-는 대로</h5>
+      <p lang="ko">자료가 도착하는 대로 제가 검토할게요.</p>
+      <p>Begitu dokumen sampai, saya akan memeriksanya. Subjek A adalah dokumen dan subjek B adalah saya. A memakai V-는 대로 tanpa -았/었- atau -겠-. Untuk narasi satu kejadian lampau, pilih -자마자 sebagai bentuk yang lebih alami, misalnya <span lang="ko">자료가 도착하자마자 검토했어요</span>. B bisa berbentuk instruksi, seperti <span lang="ko">도착하는 대로 알려 주세요</span>.</p>
       <h5>3. Setiap ada kesempatan · V-는 대로</h5>
       <p lang="ko">시간이 나는 대로 단어를 복습해요.</p>
       <p>Saya mengulang kosakata setiap ada waktu. Cari petunjuk kebiasaan seperti 요즘 atau 자주. Fokusnya kesempatan yang berulang, bukan satu kejadian yang ditunggu.</p>
       <p><b>Cara memilih</b> · Tanya apakah B menunggu pemicu, mengikuti contoh, atau berulang tiap ada kesempatan. Kalau B mengikuti contoh, <span lang="ko">배운 대로</span> sah. Kalau B harus segera setelah selesai menerima, pilih <span lang="ko">받는 대로</span> atau <span lang="ko">받자마자</span> sesuai konteks.</p>
-      <p><a href="https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=73009">Rujukan National Institute of Korean Language</a></p>
     </div>`;
 }
 
 function renderBreakdown(entry, index, ruleId) {
   const choices = index % 2 ? [entry.distractor, entry.answer] : [entry.answer, entry.distractor];
+  const references = grammarReferences[ruleId] || [];
   return `
     <details class="breakdown">
       <summary>Bedah struktur, batasan, dan soal</summary>
@@ -108,6 +125,7 @@ function renderBreakdown(entry, index, ruleId) {
         <dt>Batasan dan petunjuk konteks</dt><dd>${escapeText(entry.context)}</dd>
         <dt>Bandingkan pola dan cara memilihnya</dt><dd>${escapeText(entry.contrast)}</dd>
       </dl>
+      ${references.length ? `<p class="grammar-references">${references.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${escapeText(label)}</a>`).join('<br>')}</p>` : ''}
       <div class="pattern-check">
         <h4>Uji pilihanmu</h4>
         <p>${escapeText(entry.prompt)}</p>
