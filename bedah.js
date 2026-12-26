@@ -80,18 +80,26 @@ const grammarReferences = {
   'x1': [['Busan University of Foreign Studies · Batasan -고자', 'https://kocw-n.xcache.kinxcdn.com/data/document/2023/bufs/choyungyeong0227/7-1.pdf#page=2']]
 };
 
-function renderRuleTable(rule) {
+function renderRuleTable(rule, example) {
   const rows = [
-    ['Jenis kata', grammarLabels.attachment[rule.attachment]],
-    ['Subjek', grammarLabels.subject[rule.subject]],
-    ['Waktu · bentuk yang dipelajari', grammarLabels.time[rule.first]],
-    ['Waktu · predikat utama', grammarLabels.time[rule.second]],
-    ['Perintah atau ajakan', grammarLabels.ending[rule.ending]]
+    ['Jenis kata', grammarLabels.attachment[rule.attachment], example.attachment],
+    ['Subjek', grammarLabels.subject[rule.subject], example.subject],
+    ['Klausa 1 · bentuk yang dipelajari', grammarLabels.time[rule.first], example.first],
+    ['Klausa 2 · predikat utama', grammarLabels.time[rule.second], example.second],
+    ['Perintah atau ajakan', grammarLabels.ending[rule.ending], example.ending]
   ];
   return `
     <h4>${rule.functions.length} fungsi yang dibahas</h4>
     <ul>${rule.functions.map(item => `<li>${escapeText(item)}</li>`).join('')}</ul>
-    <dl class="grammar-rules">${rows.map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>
+    <div class="grammar-example">
+      <h4>Kalimat yang dibedah</h4>
+      <p lang="ko">${escapeText(example.korean)}</p>
+      <p>${escapeText(example.translation)}</p>
+    </div>
+    <dl class="grammar-rules">${rows.map(([label, ruleText, evidence]) => `
+      <dt>${label}</dt>
+      <dd>${ruleText}<span class="rule-evidence"><b>Pada contoh</b> · ${escapeText(evidence)}</span></dd>
+    `).join('')}</dl>
     <p><b>Periksa di soal</b> · ${escapeText(rule.note)}</p>`;
 }
 
@@ -118,7 +126,7 @@ function renderBreakdown(entry, index, ruleId) {
   return `
     <details class="breakdown">
       <summary>Bedah struktur, batasan, dan soal</summary>
-      ${renderRuleTable(grammarRules[ruleId])}
+      ${renderRuleTable(grammarRules[ruleId], grammarExamples[ruleId])}
       ${ruleId === '55a' ? renderDaero() : ''}
       <dl>
         <dt>Struktur dan aturan bentuk</dt><dd>${escapeText(entry.structure)}</dd>
