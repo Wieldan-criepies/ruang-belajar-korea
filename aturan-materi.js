@@ -179,7 +179,7 @@ const grammarRules = {
       "Menyambung sifat",
       "menyambung tindakan"
     ],
-    "attachment": "V/A",
+    "attachment": "V/A/N",
     "subject": "either",
     "first": "broad",
     "second": "free",
@@ -256,7 +256,7 @@ const grammarRules = {
     "first": "bare",
     "second": "future",
     "ending": "X",
-    "note": "Untuk janji langsung, subjek biasanya saya atau kami. Pertanyaan kepada lawan bicara lazim memakai -(으)ㄹ래요? atau -(으)시겠어요?."
+    "note": "Dalam jawaban berupa janji, pelaku harus saya atau kami. 제가 할게요 berarti “Saya yang akan melakukannya”. Untuk menanyakan kesediaan lawan bicara, gunakan 해 주시겠어요?"
   },
   "12a": {
     "functions": [
@@ -272,15 +272,14 @@ const grammarRules = {
   },
   "12b": {
     "functions": [
-      "Sebab",
-      "alasan untuk hasil kejadian"
+      "Menjelaskan penyebab suatu hasil"
     ],
     "attachment": "V/A",
     "subject": "either",
     "first": "cause",
     "second": "free",
-    "ending": "R",
-    "note": "Dalam pola pengajaran dasar, gunakan kondisi/alasan tanpa -았/었- atau -겠- di depan. Pada permintaan dan ajakan, -(으)니까 biasanya pilihan yang lebih aman."
+    "ending": "reasonEPS",
+    "note": "Dalam soal EPS, pisahkan sebab dari urutan. 비가 와서 늦었어요 menjelaskan sebab. Untuk perintah atau ajakan berdasarkan alasan, gunakan -(으)니까. Bandingkan Bab 19 untuk urutan."
   },
   "13a": {
     "functions": [
@@ -288,8 +287,8 @@ const grammarRules = {
       "perkiraan keadaan atau peristiwa"
     ],
     "attachment": "V/A",
-    "subject": "either",
-    "first": "bare",
+    "subject": "plan",
+    "first": "forecast",
     "second": "future",
     "ending": "Q",
     "note": "Pada versi lampau, -(으)ㄹ 거였어요 menggambarkan rencana yang dulu ada. -ㄹ게요 dipilih untuk komitmen pembicara kepada lawan bicara."
@@ -395,7 +394,7 @@ const grammarRules = {
       "rencana dalam pertimbangan atau pernah direncanakan"
     ],
     "attachment": "V",
-    "subject": "same",
+    "subject": "linked",
     "first": "bare",
     "second": "free",
     "ending": "Q",
@@ -421,7 +420,7 @@ const grammarRules = {
     ],
     "attachment": "V/A",
     "subject": "question",
-    "first": "bare",
+    "first": "forecast",
     "second": "future",
     "ending": "C",
     "note": "같이 갈까요? berfungsi sebagai ajakan. 제가 갈까요? tawaran. 비가 올까요? pertanyaan perkiraan. Ketiganya berakhir dalam bentuk tanya."
@@ -432,7 +431,7 @@ const grammarRules = {
       "mengecek hasil lewat percobaan"
     ],
     "attachment": "V",
-    "subject": "same",
+    "subject": "linked",
     "first": "bare",
     "second": "free",
     "ending": "B",
@@ -470,7 +469,7 @@ const grammarRules = {
     "subject": "exp",
     "first": "bare",
     "second": "future",
-    "ending": "Q",
+    "ending": "choice",
     "note": "저는 갈래요? biasanya tidak dimaksudkan untuk menanyakan pilihan sendiri. Dalam pertanyaan pemilihan, pelakunya lazim lawan bicara."
   },
   "21a": {
@@ -561,7 +560,7 @@ const grammarRules = {
       "izin praktis"
     ],
     "attachment": "V/A",
-    "subject": "either",
+    "subject": "freeS",
     "first": "bare",
     "second": "free",
     "ending": "Q",
@@ -595,8 +594,8 @@ const grammarRules = {
       "Izin",
       "sesuatu diperbolehkan atau dapat diterima"
     ],
-    "attachment": "V",
-    "subject": "exp",
+    "attachment": "V/A",
+    "subject": "permission",
     "first": "bare",
     "second": "free",
     "ending": "Q",
@@ -631,7 +630,7 @@ const grammarRules = {
       "pernah mengalami tindakan"
     ],
     "attachment": "V",
-    "subject": "same",
+    "subject": "linked",
     "first": "bare",
     "second": "past",
     "ending": "Q",
@@ -677,8 +676,8 @@ const grammarRules = {
       "Larangan",
       "kondisi yang tidak dapat diterima"
     ],
-    "attachment": "V",
-    "subject": "exp",
+    "attachment": "V/A",
+    "subject": "rule",
     "first": "bare",
     "second": "free",
     "ending": "C",
@@ -750,7 +749,7 @@ const grammarRules = {
       "menyiapkan lebih dahulu"
     ],
     "attachment": "V",
-    "subject": "same",
+    "subject": "linked",
     "first": "bare",
     "second": "free",
     "ending": "B",
@@ -787,7 +786,7 @@ const grammarRules = {
     ],
     "attachment": "V/A/N",
     "subject": "one",
-    "first": "retrospective",
+    "first": "single",
     "second": "retrospective",
     "ending": "Q",
     "note": "-던데요 sudah membawa sudut pandang retrospektif. -았/었던데요 menandai peristiwa yang selesai. Bentuk ini bukan perintah."
@@ -816,9 +815,10 @@ const grammarRules = {
   },
   "35b": {
     "functions": [
-      "Mewatasi benda/orang menurut tindakan yang akan atau dapat dilakukan"
+      "Menerangkan nomina dengan tindakan mendatang",
+      "menerangkan nomina dengan keadaan yang diperkirakan"
     ],
-    "attachment": "V",
+    "attachment": "V/A",
     "subject": "mod",
     "first": "relative",
     "second": "free",
@@ -843,10 +843,10 @@ const grammarRules = {
       "pertanyaan permintaan sopan"
     ],
     "attachment": "V/A",
-    "subject": "one",
+    "subject": "modalPerson",
     "first": "modal",
-    "second": "free",
-    "ending": "Q",
+    "second": "modalEnd",
+    "ending": "modalRequest",
     "note": "Tekad umumnya tindakan pembicara; dugaan bebas mengenai pihak lain. -았/었겠- menduga masa lalu. 도와주시겠어요? permintaan berbentuk tanya, bukan akhiran imperatif."
   },
   "37a": {
@@ -875,10 +875,11 @@ const grammarRules = {
   },
   "38a": {
     "functions": [
-      "Dua aksi bersamaan",
-      "kadang memperlawankan perilaku melalui konteks"
+      "Dua tindakan serentak",
+      "dua sifat sekaligus",
+      "pertentangan yang terlihat dari konteks"
     ],
-    "attachment": "V",
+    "attachment": "V/A",
     "subject": "same",
     "first": "bare",
     "second": "free",
@@ -1016,13 +1017,13 @@ const grammarRules = {
   },
   "44a": {
     "functions": [
-      "Kesadaran perlu bertindak",
-      "keputusan menindaklanjuti"
+      "Tekad pembicara untuk bertindak",
+      "Penilaian tentang apa yang diperlukan"
     ],
-    "attachment": "V",
-    "subject": "speaker",
+    "attachment": "V/A",
+    "subject": "need",
     "first": "bare",
-    "second": "future",
+    "second": "need",
     "ending": "X",
     "note": "해야겠어요 berbeda dari 해야 돼요 yang dapat menyampaikan kewajiban umum. Untuk menyesal atas kelalaian lampau, gunakan 했어야 했는데."
   },
@@ -1104,7 +1105,7 @@ const grammarRules = {
       "ketetapan yang direncanakan"
     ],
     "attachment": "V",
-    "subject": "same",
+    "subject": "linked",
     "first": "bare",
     "second": "free",
     "ending": "Q",
@@ -1178,7 +1179,7 @@ const grammarRules = {
     "first": "quote",
     "second": "free",
     "ending": "Q",
-    "note": "Empat akhiran meneruskan tipe ujaran sumber. -대요 mengutip pernyataan, -(으)래요 perintah, -재요 ajakan, -냬요 pertanyaan."
+    "note": "Cek isi ujaran asli. 먹는대요 mengutip pernyataan bahwa seseorang makan. 먹으래요 menyampaikan suruhan makan. 먹재요 melaporkan ajakan makan. 먹느냬요 melaporkan pertanyaan apakah seseorang makan."
   },
   "51a": {
     "functions": [
@@ -1205,10 +1206,11 @@ const grammarRules = {
   },
   "52a": {
     "functions": [
-      "Penyesalan karena hal yang seharusnya dilakukan dahulu"
+      "Menyesali tindakan yang terlewat",
+      "Menyayangkan keadaan yang tidak sesuai harapan"
     ],
-    "attachment": "V",
-    "subject": "exp",
+    "attachment": "V/A",
+    "subject": "regret",
     "first": "regret",
     "second": "regretResult",
     "ending": "Q",
@@ -1291,8 +1293,8 @@ const grammarRules = {
       "dugaan sebagai dasar instruksi"
     ],
     "attachment": "V/A/N",
-    "subject": "either",
-    "first": "worry",
+    "subject": "intent",
+    "first": "intentTime",
     "second": "free",
     "ending": "B",
     "note": "제가 할 테니까 기다리세요 memuat dua pelaku berbeda. 추울 테니까 옷을 챙깁시다 sah. 했을 테니까 muncul jika sumbernya dugaan lampau."
@@ -1321,15 +1323,15 @@ const grammarRules = {
   },
   "57a": {
     "functions": [
-      "Dugaan atau pengetahuan tentang situasi",
-      "sangkaan yang ternyata salah"
+      "Sangkaan yang ternyata salah dengan 줄 알았다",
+      "Fakta yang sebelumnya tidak diketahui dengan 줄 몰랐다"
     ],
     "attachment": "V/A/N",
-    "subject": "quote",
+    "subject": "belief",
     "first": "relative",
     "second": "free",
     "ending": "Q",
-    "note": "Predikat kutipan pewatas mengikuti waktu relatif. 계속 자는 줄 알았어요 berbeda dari 잘 줄 알아요 dalam konteks kemampuan."
+    "note": "일하는 줄 알았어요 berarti “saya kira ia sedang bekerja”. 일하는 줄 몰랐어요 berarti “saya tidak tahu ia sedang bekerja”. Perhatikan perbedaan antara sangkaan yang meleset dan fakta yang baru diketahui."
   },
   "57b": {
     "functions": [
@@ -1380,15 +1382,15 @@ const grammarRules = {
   },
   "59b": {
     "functions": [
-      "Pertanyaan tertanam",
-      "hal yang ingin diketahui atau dipastikan"
+      "Menduga penyebab berdasarkan tanda yang terlihat (fokus Bab 59)",
+      "Menyisipkan pertanyaan ke dalam kalimat"
     ],
     "attachment": "V/A/N",
-    "subject": "embedded",
-    "first": "embedded",
-    "second": "free",
-    "ending": "B",
-    "note": "Yang tertanam ialah pertanyaan atau hal yang belum diketahui. -는지 tidak harus mengikuti ujaran orang lain. Pertanyaan tentang durasi sejak peristiwa memakai bentuk terpisah -(으)ㄴ 지."
+    "subject": "clue",
+    "first": "clue",
+    "second": "clueResult",
+    "ending": "clue",
+    "note": "Lihat apa yang muncul sesudah -는지. Jika B adalah gejala yang diamati, A bisa menjadi dugaan penyebab. Jika B berisi 알다, 모르다 atau 확인하다, A sering menjadi hal yang diketahui atau diperiksa."
   },
   "60a": {
     "functions": [
@@ -1479,7 +1481,7 @@ const grammarRules = {
     "attachment": "V/A",
     "subject": "observe",
     "first": "retrospective",
-    "second": "retrospective",
+    "second": "observedResult",
     "ending": "R",
     "note": "Biasanya klausa 1 tentang orang lain atau keadaan yang diamati. Peristiwa klausa 2 lazim dilaporkan, bukan perintah. Bandingkan dengan -았/었더니 untuk temuan setelah tindakan sendiri."
   }

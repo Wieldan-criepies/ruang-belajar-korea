@@ -225,8 +225,8 @@ const grammarExamples = {
     "ending": "비가 올 거예요? menanyakan perkiraan. Saya berjanji akan datang memakai 제가 올게요."
   },
   "13b": {
-    "korean": "길이 막혀서 약속에 제시간에 못 갔어요.",
-    "translation": "Karena jalan macet, saya tidak bisa datang tepat waktu ke janji.",
+    "korean": "길이 막혀서 약속 장소에 제시간에 못 갔어요.",
+    "translation": "Karena macet, saya tidak bisa sampai di tempat pertemuan tepat waktu.",
     "attachment": "못 menegasikan kemampuan pergi pada 갔어요.",
     "subject": "Orang yang gagal datang tersirat; kemacetan adalah kendalanya.",
     "first": "길이 막혀서 memberi latar penyebab.",
@@ -424,7 +424,7 @@ const grammarExamples = {
   },
   "24b": {
     "korean": "서명은 이 칸에 하면 돼요.",
-    "translation": "Untuk tanda tangan, cukup isi kotak ini.",
+    "translation": "Cukup tanda tangani kolom ini.",
     "attachment": "하다 + -(으)면 되다 → 하면 돼요.",
     "subject": "Lawan bicara dipahami sebagai orang yang harus memenuhi syarat.",
     "first": "하면 menyatakan langkah minimum yang cukup.",
@@ -452,7 +452,7 @@ const grammarExamples = {
   "26a": {
     "korean": "이쪽 문으로 나가도 돼요?",
     "translation": "Boleh keluar lewat pintu ini?",
-    "attachment": "나가다 + -아도 되다.",
+    "attachment": "나가다 → 나가도 돼요? Bandingkan dengan kata sifat 작다 dalam 상자가 좀 작아도 돼요? (Bolehkah kotaknya agak kecil?)",
     "subject": "Orang yang hendak keluar adalah pembicara, tersirat pada pertanyaan.",
     "first": "나가도 menyebut tindakan yang ingin diizinkan.",
     "second": "돼요? menanyakan izin saat ini.",
@@ -504,11 +504,11 @@ const grammarExamples = {
     "ending": "작동시킬 줄 알아요? dapat menanyakan keterampilan. Untuk instruksi gunakan 작동시키세요."
   },
   "29a": {
-    "korean": "예약이 가득 차서 오늘은 등록할 수 없어요.",
+    "korean": "정원이 다 차서 오늘은 등록할 수 없어요.",
     "translation": "Karena kuota penuh, hari ini saya tidak bisa mendaftar.",
     "attachment": "등록하다 + -ㄹ 수 없다.",
     "subject": "Pelaku mendaftar tersirat; penyebabnya kapasitas kelas.",
-    "first": "예약이 가득 차서 memberi alasan; 등록할 merupakan bentuk tetap pada pola kemampuan.",
+    "first": "정원이 다 차서 memberi alasan; 등록할 merupakan bentuk tetap pada pola kemampuan.",
     "second": "없어요 menyatakan tidak bisa pada hari ini.",
     "ending": "등록할 수 있어요? menanyakan kemungkinan, bukan perintah untuk mendaftar."
   },
@@ -567,13 +567,13 @@ const grammarExamples = {
     "ending": "Ungkapan mengingatkan, bukan perintah. Untuk saran baru gunakan bentuk instruksi terpisah."
   },
   "32b": {
-    "korean": "잊지 않게 서류를 책상 위에 올려 놓으세요.",
-    "translation": "Taruh dokumennya di meja dan biarkan di sana supaya tidak lupa.",
-    "attachment": "올리다 → 올려 놓다.",
-    "subject": "Lawan bicara melakukan tindakan dan meninggalkan hasilnya.",
-    "first": "잊지 않게 menyatakan tujuan; 올려 menyebut tindakan yang hasilnya dipertahankan.",
-    "second": "놓으세요 menetapkan instruksi.",
-    "ending": "Contoh berbentuk permintaan. 올려 놓았어요 akan melaporkan hasil persiapan lampau."
+    "korean": "회의 전에 창문을 열어 놓으세요.",
+    "translation": "Sebelum rapat, bukalah jendela dan biarkan terbuka.",
+    "attachment": "열다 → 열어 놓다. Yang dipertahankan adalah keadaan terbuka.",
+    "subject": "Lawan bicara diminta membuka jendela dan membiarkannya terbuka.",
+    "first": "열어 menyebut tindakan awal. 회의 전에 menentukan batas waktunya.",
+    "second": "놓으세요 meminta hasilnya dipertahankan.",
+    "ending": "창문을 열어 놓읍시다. (Mari buka jendela dan biarkan terbuka.) Ajakan memakai 놓읍시다."
   },
   "33a": {
     "korean": "이 식당은 근처 식당들보다 비싼 편이에요.",
@@ -603,11 +603,11 @@ const grammarExamples = {
     "ending": "Bentuk ini menyampaikan pengamatan. 조용히 하세요 adalah instruksi agar tenang."
   },
   "34b": {
-    "korean": "동료가 어제 오늘부터 쉰다고 했어요.",
-    "translation": "Kemarin rekan saya bilang ia akan mulai libur hari ini.",
+    "korean": "어제 동료가 다음 주부터 쉰다고 했어요.",
+    "translation": "Kemarin rekan saya bilang ia akan mulai libur minggu depan.",
     "attachment": "쉬다 + -ㄴ다고 → 쉰다고.",
     "subject": "동료가 subjek ujaran; orang yang sedang melapor bisa berbeda.",
-    "first": "오늘부터 쉰다고 menyatakan jadwal yang pada saat diucapkan masih mendatang.",
+    "first": "다음 주부터 쉰다고 menyatakan jadwal mendatang dalam isi laporan.",
     "second": "어제 … 했어요 menempatkan tindakan melapor di masa lampau.",
     "ending": "쉬자고 했어요 melaporkan ajakan. 쉰다고 했어요 melaporkan pernyataan."
   },
@@ -675,13 +675,13 @@ const grammarExamples = {
     "ending": "Klausa utama dapat berbentuk larangan."
   },
   "38b": {
-    "korean": "제가 도착했을 때 기사를 부르는 중이었어요.",
-    "translation": "Saat saya tiba, mereka sedang memanggil teknisi.",
-    "attachment": "부르다 → 부르는 중이다.",
-    "subject": "제가 orang yang tiba. Orang yang memanggil teknisi tersirat dan berbeda.",
-    "first": "도착했을 때 menetapkan waktu acuan lampau; 부르는 menandai proses.",
-    "second": "중이었어요 menempatkan proses di waktu itu.",
-    "ending": "Bentuk ini melaporkan proses. 기사를 부르세요 meminta langsung untuk memanggil."
+    "korean": "제가 도착했을 때 동료는 수리 기사에게 전화하는 중이었어요.",
+    "translation": "Saat saya tiba, rekan saya sedang menelepon teknisi.",
+    "attachment": "전화하다 → 전화하는 중이다.",
+    "subject": "Saya yang tiba, rekan saya yang sedang menelepon.",
+    "first": "전화하는 memakai -는 karena kegiatan berlangsung saat saya tiba.",
+    "second": "중이었어요 menempatkan proses itu di masa lampau.",
+    "ending": "Ini laporan. Untuk meminta tindakan, gunakan 수리 기사에게 전화해 주세요. (Tolong telepon teknisi.)"
   },
   "39a": {
     "korean": "반장님이 작업을 시작하지 말라고 했어요.",
@@ -1053,13 +1053,13 @@ const grammarExamples = {
     "ending": "Contoh menunjukkan konsesi yang diakhiri instruksi."
   },
   "59b": {
-    "korean": "그 사람이 어느 부서에서 일하는지 확인해 주세요.",
-    "translation": "Tolong pastikan orang itu bekerja di departemen mana.",
-    "attachment": "일하다 + -는지 tanpa spasi.",
-    "subject": "그 사람이 subjek pertanyaan tertanam; pendengar diminta mengecek.",
-    "first": "일하는지 menyatakan pertanyaan mengenai keadaan kini.",
-    "second": "확인해 주세요 menempatkan pertanyaan itu sebagai objek pengecekan.",
-    "ending": "Perintah berada di 확인해 주세요, bukan dalam pertanyaan tertanam."
+    "korean": "어젯밤에 잠을 잘 못 잤는지 민수 씨가 자꾸 하품을 해요.",
+    "translation": "Minsu terus menguap. Mungkin semalam ia kurang tidur.",
+    "attachment": "자다 → 잤다 → 잤는지. Bandingkan dengan kata sifat dalam 피곤한지 자꾸 하품을 해요. (Ia terus menguap, mungkin karena lelah.)",
+    "subject": "Minsu yang diduga kurang tidur juga yang menguap. Pada contoh payung, subjeknya berbeda, yaitu 비가 dan 사람들이.",
+    "first": "잤는지 menduga keadaan semalam. Untuk peristiwa sekarang, 비가 오는지 memakai -는지.",
+    "second": "자꾸 하품을 해요 melaporkan gejala sekarang. Untuk pengamatan lampau, gunakan 자꾸 하품을 했어요.",
+    "ending": "Saat B berupa perintah mengecek, maknanya berubah. 비가 오는지 확인해 주세요 berarti “Tolong periksa apakah sedang hujan.”"
   },
   "60a": {
     "korean": "버스가 갑자기 멈추는 바람에 저는 회의에 못 갔어요.",
@@ -1072,7 +1072,7 @@ const grammarExamples = {
   },
   "60b": {
     "korean": "보험금을 받으려면 먼저 서류를 제출하세요.",
-    "translation": "Kalau ingin menerima klaim asuransi, serahkan dokumen dahulu.",
+    "translation": "Kalau ingin menerima pembayaran asuransi, serahkan dokumennya dahulu.",
     "attachment": "받다 + -으려면.",
     "subject": "Orang yang ingin menerima klaim juga diminta mengirim dokumen.",
     "first": "받으려면 menyebut tujuan yang belum dicapai.",
@@ -1122,7 +1122,7 @@ const grammarExamples = {
     "subject": "A: pemberi saya, penerima guru. B: pemberi guru, penerima saya.",
     "first": "드렸고 menghormati penerima sambil menandai aksi lampau.",
     "second": "주셨어요 menghormati guru sebagai pemberi dan subjek.",
-    "ending": "선생님께 편지를 드리세요. (Berikan surat kepada guru.) mengarahkan penerima yang dihormati."
+    "ending": "선생님께 편지를 드리세요. (Berikan surat kepada guru.) Pendengar yang diminta bertindak. Guru dihormati sebagai penerima."
   },
   "x5": {
     "korean": "아까는 비가 오더니 지금은 하늘이 맑아요.",

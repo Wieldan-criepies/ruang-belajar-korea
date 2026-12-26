@@ -54,8 +54,8 @@ const chapters = [
       {
         "form": "N에 (tempat)",
         "meaning": "Menandai lokasi keberadaan atau tujuan.",
-        "korean": "내일 회사에 가요.",
-        "translation": "Besok saya pergi ke kantor."
+        "korean": "열쇠가 사무실에 있어요.",
+        "translation": "Kuncinya ada di kantor."
       }
     ],
     "cultureTitle": "Kota-kota Korea",
@@ -530,7 +530,7 @@ const chapters = [
     "grammar": [
       {
         "form": "-아도/어도 되다",
-        "meaning": "Meminta atau memberi izin.",
+        "meaning": "Meminta atau memberi izin, atau menyatakan kondisi yang masih bisa diterima.",
         "korean": "여기에 앉아도 돼요?",
         "translation": "Boleh saya duduk di sini?"
       },
@@ -724,8 +724,8 @@ const chapters = [
         "translation": "Mari bereskan gudang bersama."
       },
       {
-        "form": "V-(으)ㄹ + N",
-        "meaning": "Menerangkan sesuatu yang akan dipakai atau dilakukan.",
+        "form": "V/A-(으)ㄹ + N",
+        "meaning": "Menerangkan benda atau orang dengan tindakan mendatang atau keadaan yang diperkirakan.",
         "korean": "내일 쓸 공구를 준비했어요.",
         "translation": "Saya menyiapkan alat yang akan dipakai besok."
       }
@@ -1125,8 +1125,8 @@ const chapters = [
       {
         "form": "-기 위해",
         "meaning": "Menyatakan tujuan. Bentuk V-기 위해(서) mengantar tindakan tujuan, sedangkan N을/를 위해(서) menyebut sasaran atau pihak yang dituju.",
-        "korean": "한국어를 배우기 위해 매일 읽어요.",
-        "translation": "Saya membaca setiap hari untuk belajar bahasa Korea."
+        "korean": "한국어 실력을 키우기 위해 매일 한국어 기사를 읽어요.",
+        "translation": "Saya membaca berita berbahasa Korea setiap hari untuk meningkatkan kemampuan bahasa Korea saya."
       }
     ],
     "cultureTitle": "Rambu evakuasi",
@@ -1229,9 +1229,9 @@ const chapters = [
       },
       {
         "form": "-는지/(으)ㄴ지",
-        "meaning": "Menyisipkan pertanyaan atau ketidakpastian. Bentuk ini melekat pada kata sebelumnya.",
-        "korean": "언제 문을 여는지 알아요?",
-        "translation": "Tahu kapan tempatnya buka?"
+        "meaning": "Menyebut dugaan penyebab dari tanda yang terlihat. Bentuk yang sama juga dapat menyisipkan pertanyaan.",
+        "korean": "밖에 비가 오는지 사람들이 우산을 쓰고 있어요.",
+        "translation": "Mungkin di luar sedang hujan. Orang-orang terlihat memakai payung."
       }
     ],
     "cultureTitle": "Pendaftaran warga asing",

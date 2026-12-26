@@ -135,7 +135,7 @@ const patternBreakdowns = {
     "reason": "Untuk menyebut keberadaan nenek dengan hormat, gunakan bentuk khusus 계시다."
   },
   "8b": {
-    "structure": "Dasar V/A + -고. Pada rangkaian netral, waktu keseluruhan sering terbaca dari predikat akhir.",
+    "structure": "Dasar V/A + -고. Pada rangkaian netral, waktu keseluruhan sering terbaca dari predikat akhir. Untuk nomina gunakan N이고. 저는 학생이고 형은 회사원이에요 berarti “Saya pelajar dan kakak laki-laki saya karyawan.”",
     "context": "Cari gabungan dua sifat atau beberapa tindakan. Jika ada kontras jelas, cek -지만.",
     "contrast": "조용하고 깨끗해요 menambahkan sifat. 작지만 깨끗해요 mengakui kontras.",
     "prompt": "이 방은 넓___ 밝아요. 두 가지 장점을 나열합니다.",
@@ -208,15 +208,15 @@ const patternBreakdowns = {
   },
   "12b": {
     "structure": "Dasar V/A + -아서/어서. Untuk pola alasan dasar, akhir kalimat biasanya berupa hasil atau penjelasan.",
-    "context": "Cari sebab aktual. Jika klausa berikutnya merupakan instruksi atau ajakan, -(으)니까 sering menjadi pilihan yang diajarkan. Pada ragam nyata sebagian konteks bisa bertumpang tindih.",
+    "context": "Saat alasan diikuti instruksi atau ajakan dalam soal EPS, gunakan -(으)니까. Untuk urutan tindakan yang berkaitan, -아서/어서 dapat diikuti instruksi seperti 사과를 잘라서 접시에 놓으세요.",
     "contrast": "비가 와서 늦었어요 menjelaskan hasil. 비가 오니까 우산을 가져가세요 memberi alasan untuk saran.",
-    "prompt": "실내 온도가 이미 많이 떨어졌어요. 이렇게 ___ 창문을 닫으세요. (춥다, beri alasan atas instruksi)",
-    "answer": "추우니까",
-    "distractor": "추우면",
-    "reason": "추우니까 memberi alasan berdasarkan fakta yang disebutkan. 추우면 sepenuhnya gramatikal, tetapi mengubah alasan menjadi syarat “kalau dingin”."
+    "prompt": "어제 눈이 많이 ___ 버스가 두 시간 늦었어요. (오다, jelaskan sebab)",
+    "answer": "와서",
+    "distractor": "오려고",
+    "reason": "오다 menjadi 와서. Salju lebat menjelaskan keterlambatan. 오려고 akan menyatakan maksud atau tanda akan terjadi, padahal salju sudah turun."
   },
   "13a": {
-    "structure": "V/A vokal + -ㄹ 거예요, konsonan + -을 거예요. Bentuk lengkap 거예요 berasal dari 것이에요.",
+    "structure": "V/A + -(으)ㄹ 거예요. Setelah vokal tambahkan -ㄹ, setelah ㄹ pertahankan satu ㄹ, setelah konsonan lain gunakan -을. Contohnya 갈 거예요, 만들 거예요 dan 먹을 거예요.",
     "context": "Tentukan apakah pembicara menyampaikan rencana atau memperkirakan keadaan pihak lain. Keduanya dapat memakai pola ini.",
     "contrast": "내일 갈 거예요 = rencana. 내일 비가 올 거예요 = perkiraan. -(으)ㄹ게요 memberi komitmen pembicara.",
     "prompt": "일기 예보를 보니 내일 비가 ___ .",
@@ -227,7 +227,7 @@ const patternBreakdowns = {
   "13b": {
     "structure": "못 + verba menyatakan ketidakmampuan atau adanya kendala. Bentuk panjangnya V-지 못하다.",
     "context": "Cari alasan seperti kehabisan waktu, kehilangan tiket, atau tindakan di luar kemampuan pembicara.",
-    "contrast": "수영을 안 해요 = tidak berenang. 수영을 못 해요 = tidak bisa berenang dalam konteks kemampuan.",
+    "contrast": "오늘은 수영을 안 해요 berarti hari ini saya tidak berenang. 다리를 다쳐서 오늘은 수영을 못 해요 berarti hari ini saya tidak bisa berenang karena cedera kaki.",
     "prompt": "표가 매진되어서 공연을 ___ 봤어요.",
     "answer": "못",
     "distractor": "안",
@@ -315,7 +315,7 @@ const patternBreakdowns = {
     "reason": "Aktivitas berjalan menjadi objek dari 좋아해요. -는지 membentuk pertanyaan tertanam."
   },
   "18b": {
-    "structure": "V + -(으)ㄹ까요? untuk tawaran, ajakan, atau meminta pendapat. Siapa pelakunya ditentukan konteks.",
+    "structure": "V + -(으)ㄹ까요? untuk tawaran, ajakan, atau meminta pendapat. Siapa pelakunya ditentukan konteks. Untuk pertanyaan perkiraan, kata sifat juga bisa dipakai. 내일도 추울까요? berarti “Apakah besok juga akan dingin?”",
     "context": "제가 menunjukkan tawaran dari pembicara. 같이/우리 biasanya menunjuk ajakan bersama. Pertanyaan seperti 비가 올까요? meminta perkiraan.",
     "contrast": "제가 도와드릴까요? menawarkan bantuan. 도와주시겠어요? meminta lawan bicara membantu.",
     "prompt": "짐이 무거워 보여요. 제가 들어 ___?",
@@ -345,10 +345,10 @@ const patternBreakdowns = {
     "structure": "V-고 있다 untuk tindakan dalam proses. Waktu terletak pada 있다, seperti 읽고 있었어요.",
     "context": "Cari penanda 지금 atau saat tertentu. Verba keadaan hasil seperti 앉다 sering memakai 앉아 있다.",
     "contrast": "문을 열고 있어요 = sedang membuka. 문이 열려 있어요 = pintunya dalam keadaan terbuka.",
-    "prompt": "전화하지 마세요. 지금 옆에서 보고서를 ___ .",
+    "prompt": "아직 보고서를 다 읽지 못했어요. 지금도 계속 보고서를 ___ .",
     "answer": "읽고 있어요",
     "distractor": "읽어 놓았어요",
-    "reason": "지금 dan larangan menelepon mendukung kegiatan yang sedang berlangsung. 읽어 놓았어요 menandakan sudah membaca untuk persiapan."
+    "reason": "지금도 계속 dan keterangan bahwa bacaan belum selesai menunjukkan proses. 읽어 놓았어요 berarti sudah selesai membaca sebagai persiapan."
   },
   "20b": {
     "structure": "V + -(으)ㄹ래요 untuk pilihan diri sendiri, atau -(으)ㄹ래요? untuk menanyakan pilihan lawan bicara. Umumnya percakapan.",
@@ -423,7 +423,7 @@ const patternBreakdowns = {
     "reason": "내려고 menyatakan maksud berangkat. 냈으니까 menyatakan penyerahan sudah terjadi."
   },
   "24b": {
-    "structure": "V + -(으)면 되다 menyatakan langkah atau syarat yang cukup. Dalam pertanyaan, 어떻게 하면 돼요? menanyakan prosedur.",
+    "structure": "V/A-(으)면 되다 menyatakan syarat yang cukup. 가방은 가벼우면 돼요 berarti “Yang penting tasnya ringan.” Untuk menanyakan prosedur, gunakan 어떻게 하면 돼요?",
     "context": "Cari respons yang menyederhanakan proses, seperti “cukup isi bagian ini saja”.",
     "contrast": "여기에 쓰면 돼요 = cukup tulis di sini. 써야 돼요 = wajib tulis, tanpa menyiratkan itu saja cukup.",
     "prompt": "이 칸만 ___ 접수가 끝나요. Cukup isi kotak ini saja.",
@@ -450,7 +450,7 @@ const patternBreakdowns = {
     "reason": "Lampau dapat masuk sebelum -기 때문에. Jika memakai pola gangguan, bentuk dasarnya 막히는 바람에."
   },
   "26a": {
-    "structure": "V-아도/어도 되다 menyatakan izin atau bahwa sesuatu dapat diterima. 하다 → 해도 되다.",
+    "structure": "V/A-아도/어도 되다. 하다 → 해도 되다. Dengan kata kerja, tanyakan apakah tindakan diizinkan. Dengan kata sifat, tanyakan apakah suatu kondisi bisa diterima.",
     "context": "Cari bentuk bertanya izin, respons yang mengizinkan, atau aturan yang membolehkan tindakan.",
     "contrast": "들어가도 돼요? = boleh masuk? 들어가면 안 돼요 = dilarang masuk.",
     "prompt": "가: 이 자리에 ___? / 나: 네, 앉으셔도 됩니다.",
@@ -462,7 +462,7 @@ const patternBreakdowns = {
     "structure": "V -는데, A -(으)ㄴ데, nomina -인데. Dalam fungsi kontras, konteks menunjukkan dua hal yang berlawanan.",
     "context": "Cek apakah klausa kedua sekadar permintaan setelah konteks atau menampilkan perbedaan nyata.",
     "contrast": "작은데 편해요 memberi kontras. 작은데 바꿔 주세요 lebih berfungsi memberi latar untuk permintaan.",
-    "prompt": "제 도시에서는 지금 ___ 여기는 눈이 와요. (덥다)",
+    "prompt": "제 고향은 지금 ___ 여기는 눈이 와요. (덥다)",
     "answer": "더운데",
     "distractor": "덥는데",
     "reason": "덥다 adalah adjektiva tidak beraturan ㅂ dan menjadi 더운데. Klausa kedua membandingkan cuaca."
@@ -507,13 +507,13 @@ const patternBreakdowns = {
     "structure": "V-(으)ㄹ 수 있다/없다 menyatakan kemampuan atau kemungkinan. 수 ditulis terpisah.",
     "context": "Cek apakah kendala kemampuan, izin, jadwal, atau sarana. -(으)ㄹ 줄 알다 lebih fokus pada tahu cara.",
     "contrast": "수영할 줄 알아요, 하지만 수영장이 닫혀서 오늘은 수영할 수 없어요. Keahlian tetap ada walau tidak bisa sekarang.",
-    "prompt": "예약이 가득 차서 오늘은 이 강좌에 등록할 ___ .",
+    "prompt": "정원이 다 차서 오늘은 이 강좌에 등록할 ___ .",
     "answer": "수 없어요",
     "distractor": "줄 알아요",
     "reason": "Kuota penuh menghalangi pendaftaran. 줄 알아요 berbicara tentang tahu cara mendaftar."
   },
   "29b": {
-    "structure": "V-(으)면 안 되다 melarang tindakan. Bentuk sopannya 안 돼요.",
+    "structure": "V/A-(으)면 안 되다. Pisahkan 안 dan 되다. Untuk kata sifat, 상자가 너무 작으면 안 돼요 berarti “Kotaknya tidak boleh terlalu kecil.” Bandingkan dengan 작아도 돼요 di Bab 26.",
     "context": "Jangan terkecoh oleh kata 돼요. Perhatikan apakah ada 안 dan apakah penghubungnya -아/어도 atau -(으)면.",
     "contrast": "찍어도 돼요 mengizinkan memotret. 찍으면 안 돼요 melarang memotret.",
     "prompt": "이곳은 촬영 금지입니다. 여기에서 사진을 ___ .",
@@ -567,7 +567,7 @@ const patternBreakdowns = {
     "reason": "두 orang sudah melihat pengumuman bersama. 볼걸요 menyatakan dugaan tentang tindakan mendatang atau belum pasti."
   },
   "32b": {
-    "structure": "V-아/어 놓다 menyatakan pelaku melakukan sesuatu dan mempertahankan hasilnya. Bentuk hormat permintaan: -아/어 놓으세요.",
+    "structure": "Gunakan verba transitif dengan -아/어 놓다 untuk menyatakan hasil tindakan yang sengaja dipertahankan. Untuk meminta orang melakukannya, gunakan -아/어 놓으세요.",
     "context": "Cari persiapan atau keadaan yang sengaja dibiarkan setelah tindakan. Pada -아/어 있다 yang disorot adalah keadaan subjek.",
     "contrast": "창문을 열어 놓았어요 = seseorang membuka dan membiarkannya terbuka. 창문이 열려 있어요 = jendelanya terbuka.",
     "prompt": "가: 환기를 계속해야 해요. 창문을 ___ . / 나: 네, 그렇게 할게요.",
@@ -594,7 +594,7 @@ const patternBreakdowns = {
     "reason": "Jawaban menjelaskan sebab kedatangan yang sudah terjadi. 올걸요 menyampaikan dugaan."
   },
   "34a": {
-    "structure": "V/A-던데요 merujuk pada sesuatu yang berlaku ketika diamati. -았/었던데요 bisa merujuk pada peristiwa yang sudah selesai pada waktu yang diingat.",
+    "structure": "V/A-던데요 merujuk pada sesuatu yang berlaku ketika diamati. -았/었던데요 bisa merujuk pada peristiwa yang sudah selesai pada waktu yang diingat. Nomina memakai N-(이)던데요, misalnya 어제 보니 그곳은 공장이던데요. (Kemarin waktu saya lihat, ternyata tempat itu pabrik.)",
     "context": "Cari petunjuk pengalaman atau pengamatan lampau, bukan kesan yang baru muncul saat mengucapkan kalimat.",
     "contrast": "어제 가 보니 조용하던데요 = pengalaman kemarin. 지금 조용하네요 = kesan sekarang.",
     "prompt": "가: 어제 기숙사가 시끄러웠어요? / 나: 제가 있을 때는 ___ .",
@@ -621,7 +621,7 @@ const patternBreakdowns = {
     "reason": "다 같이 dan konteks meminta ajakan bersama. 옮기세요 adalah instruksi untuk lawan bicara."
   },
   "35b": {
-    "structure": "V dasar vokal + -ㄹ, konsonan + -을, akhir ㄹ tetap tanpa tambahan. Frasa ini mewatasi nomina.",
+    "structure": "Tambahkan -ㄹ setelah vokal dan -을 setelah konsonan selain ㄹ. Jika sudah berakhir ㄹ, pertahankan satu ㄹ. Kata sifat juga bisa menunjukkan perkiraan. 이 일에 필요할 도구를 미리 준비했어요 berarti “Saya sudah menyiapkan alat yang kiranya akan diperlukan untuk pekerjaan ini.” 필요하다 → 필요할.",
     "context": "Cari apakah nomina akan digunakan, tindakan belum dilakukan, atau ada rencana.",
     "contrast": "쓸 공구 = alat yang akan dipakai. 쓴 공구 = alat yang sudah dipakai. 쓰는 공구 = alat yang biasa atau sedang dipakai.",
     "prompt": "아직 한 번도 쓰지 않았어요. 내일 ___ 장비를 미리 준비했어요.",
@@ -666,10 +666,10 @@ const patternBreakdowns = {
     "reason": "-자 pada ujaran asli menunjukkan ajakan, sehingga bentuk kutipannya 가자고."
   },
   "38a": {
-    "structure": "V + -(으)면서 untuk dua tindakan bersamaan. Pada pemakaian ini pelaku tindakan biasanya sama.",
+    "structure": "V-(으)면서 menghubungkan tindakan serentak. A-(으)면서 menyandingkan sifat pada subjek yang sama. 이 가방은 가벼우면서 튼튼해요 berarti “Tas ini ringan sekaligus kuat.” 가볍다 → 가벼우면서.",
     "context": "Untuk makna “sambil”, cari dua tindakan yang bertumpang tindih dan biasanya dilakukan orang yang sama. Untuk dua pelaku yang menjalani aktivitas berbeda pada saat yang sama, -는 동안 lebih tepat. -(으)면서 juga dapat menyatakan kontras seperti 알면서 왜 물어요?.",
     "contrast": "설명서를 읽으면서 메모해요 terjadi bersamaan. 읽다가 메모해요 mengalihkan fokus dari aktivitas pertama saat sedang berlangsung.",
-    "prompt": "작업하는 직원에게 동시에 통화하지 말라고 합니다. ___ 통화하지 마세요.",
+    "prompt": "일과 통화를 동시에 하면 위험합니다. ___ 통화하지 마세요.",
     "answer": "작업하면서",
     "distractor": "작업하자마자",
     "reason": "Instruksi melarang dua tindakan bersamaan. -자마자 menghubungkan dua kejadian berurutan."
@@ -774,7 +774,7 @@ const patternBreakdowns = {
     "reason": "Jawaban menebak keadaan toko. 닫을게요 merupakan komitmen pembicara untuk menutupnya."
   },
   "44a": {
-    "structure": "V-아야겠어요/-어야겠어요. 하다 → 해야겠어요. Gabungan kebutuhan -아야/어야 dan sikap pembicara -겠-.",
+    "structure": "V/A-아야겠어요/-어야겠어요. Dalam 이 상자는 좀 더 커야겠어요 (Kotak ini sepertinya perlu lebih besar), 크다 menjadi 커야겠어요. Pembicara menilai ukuran yang diperlukan.",
     "context": "Cari kesadaran atau keputusan yang baru ditarik dari keadaan. -아야 돼요 bisa sekadar menyebut kewajiban yang berlaku.",
     "contrast": "다시 확인해야겠어요 = saya rasa perlu mengecek lagi. 꼭 확인해야 돼요 = wajib mengecek.",
     "prompt": "가: 수량이 기록과 달라요. / 나: 그럼 제가 다시 ___ .",
@@ -882,16 +882,16 @@ const patternBreakdowns = {
     "reason": "ㄹ gugur dan tidak ada penanda lampau sebelum -느라고. Lampau ada pada 못 받았어요."
   },
   "50a": {
-    "structure": "V-다가 umumnya menunjukkan satu aksi sedang berlangsung lalu terjadi perubahan atau aksi lain.",
+    "structure": "V-다가 umumnya menunjukkan satu aksi sedang berlangsung lalu terjadi perubahan atau aksi lain. Pada keadaan, 날씨가 흐리다가 맑아졌어요 berarti “Cuacanya sempat mendung lalu cerah.”",
     "context": "Cari apakah tindakan pertama masih berlangsung ketika terganggu atau dialihkan. Jika sudah selesai lalu berbalik, cek -았다가/었다가.",
     "contrast": "쓰다가 멈췄어요 = berhenti saat menulis. 썼다가 지웠어요 = menulis dulu, kemudian menghapus.",
-    "prompt": "보고서를 쓰는 도중에 전화가 왔어요. 보고서를 ___ 전화가 왔어요.",
+    "prompt": "저는 보고서를 쓰는 도중에 잠시 일을 멈추고 전화를 받았어요. 보고서를 ___ 전화를 받았어요.",
     "answer": "쓰다가",
     "distractor": "다 쓴 후에",
-    "reason": "도중에 menyatakan saat penulisan berlangsung. 다 쓴 후에 menempatkan telepon setelah selesai."
+    "reason": "도중에 berarti di tengah proses. Saya berhenti menulis untuk menjawab telepon. 다 쓴 후에 berarti setelah seluruh laporan selesai ditulis."
   },
   "50b": {
-    "structure": "Kutipan singkat: -대요 untuk pernyataan V/A, -(이)래요 untuk pernyataan N, -(으)래요 untuk perintah, -재요 untuk ajakan, -냬요 untuk pertanyaan.",
+    "structure": "Pernyataan kini memakai V-ㄴ대요/는대요 (간대요, 먹는대요), A-대요 (작대요), N-(이)래요 (학생이래요). Lampau memakai -았/었대요. Untuk pertanyaan gunakan -느냬요/(으)냬요, juga -냬요 dalam percakapan. Suruhan memakai -(으)래요, ajakan memakai -재요.",
     "context": "Identifikasi bentuk ujaran asli sebelum memilih. Pertahankan waktu untuk pernyataan lampau, misalnya 못 잤대요.",
     "contrast": "쉰대요 = katanya dia libur. 쉬재요 = katanya mari istirahat. 쉬래요 = katanya disuruh istirahat.",
     "prompt": "친구가 “어제 잠을 못 잤어요”라고 했어요. 어제 잠을 ___ .",
@@ -918,7 +918,7 @@ const patternBreakdowns = {
     "reason": "Konteks meminta ragam akrab kepada teman dekat."
   },
   "52a": {
-    "structure": "V-았어야/었어야 했는데 menunjukkan tindakan semestinya dilakukan di masa lampau. 하다 → 했어야 했는데.",
+    "structure": "V/A-았어야/었어야 했는데. 하다 → 했어야 했는데. Kata sifat 크다 → 컸어야 했는데. 상자가 좀 더 컸어야 했는데 너무 작았어요 berarti “Seharusnya kotaknya lebih besar, tapi ternyata terlalu kecil.”",
     "context": "Cari akibat tindakan yang terlewat atau penyesalan. Rencana memperbaiki keadaan sekarang memakai -아야겠어요.",
     "contrast": "예약했어야 했는데 잊었어요 = seharusnya sudah pesan. 이제 예약해야겠어요 = sekarang saya rasa perlu pesan.",
     "prompt": "이미 자리가 다 찼어요. 어제 미리 ___ 깜빡했어요.",
@@ -1053,13 +1053,13 @@ const patternBreakdowns = {
     "reason": "Pembicara tetap akan menyelesaikan pekerjaan walaupun ada kendala. -자마자 menandai urutan langsung."
   },
   "59b": {
-    "structure": "V kini -는지, A kini -(으)ㄴ지, N-인지. Bentuk lampau -았/었는지, masa depan -(으)ㄹ지. Akhiran ini ditulis menempel.",
-    "context": "Cari pertanyaan di dalam kalimat setelah verba seperti 알다, 모르다, 확인하다 atau ungkapan 궁금하다. Tidak perlu ada ujaran orang lain yang dikutip. Jika yang ditanyakan lama waktu sejak kejadian, gunakan -(으)ㄴ 지 dengan spasi.",
-    "contrast": "언제 입사했는지 알아요? bertanya kapan diterima kerja. 입사한 지 1년 됐어요 mengukur durasi sejak diterima.",
-    "prompt": "그 사람이 어느 부서에서 ___ 확인해 주세요.",
-    "answer": "일하는지",
-    "distractor": "일한 지",
-    "reason": "Yang harus dicek ialah di departemen mana dia bekerja, bukan berapa lama sejak ia bekerja."
+    "structure": "V serta 있다/없다 memakai -는지. Kata sifat lain memakai -(으)ㄴ지, seperti 작은지 dan 힘든지. Untuk nomina gunakan N인지. Semuanya menempel. Bentuk lampau memakai -았/었는지.",
+    "context": "Orang menguap adalah fakta yang terlihat. Kurang tidur masih dugaan. Jika sebabnya sudah diketahui, 잠을 잘 못 자서 하품을 해요 menyatakan hubungan sebab secara langsung.",
+    "contrast": "언제 입사했는지 알아요? berarti “Tahu kapan dia mulai bekerja?” Pertanyaannya tertanam sebelum 알아요. 입사한 지 1년 됐어요 berarti “Sudah setahun sejak masuk kerja.” 지 yang menunjukkan durasi ditulis terpisah.",
+    "prompt": "이 가방이 너무 ___ 아이가 혼자 들지 못하네요. (무겁다, duga penyebabnya)",
+    "answer": "무거운지",
+    "distractor": "무겁는지",
+    "reason": "Anak terlihat tidak mampu mengangkat tas sendirian. Berat tas masih dugaan. 무겁다 adalah kata sifat tak beraturan ㅂ, sehingga menjadi 무거운지."
   },
   "60a": {
     "structure": "V-는 바람에 menyatakan sebab yang biasanya tak diharapkan, dengan akibat negatif. Dalam bentuk yang diajarkan, gunakan dasar + -는 meski akibatnya lampau.",

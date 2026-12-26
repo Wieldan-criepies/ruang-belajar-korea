@@ -9,6 +9,16 @@ const grammarLabels = {
     'A/V': 'Utamanya kata sifat untuk fungsi perubahan. Sebagian verba memakai bentuk ini dengan fungsi lain.'
   },
   subject: {
+    belief: 'Orang yang menyangka atau baru mengetahui sesuatu bisa berbeda dari subjek peristiwa yang dibicarakan.',
+    modalPerson: 'Dalam pernyataan tekad, pelakunya saya atau kami. Pertanyaan kesediaan ditujukan kepada pendengar. Dugaan dapat menyangkut pihak lain.',
+    linked: 'Tindakan dan bagian sesudahnya membentuk satu rangkaian predikat. Ikuti siapa yang berniat, mencoba, atau mengambil keputusan dalam kalimat.',
+    plan: 'Untuk rencana, pembicara menyebut rencananya sendiri atau menanyakan rencana pendengar. Perkiraan juga bisa mengenai pihak lain atau cuaca.',
+    permission: 'Subjek bisa orang yang membutuhkan izin atau benda yang kondisinya dinilai.',
+    rule: 'Larangan bisa berlaku bagi pelaku mana pun yang tunduk pada aturan. Untuk syarat keadaan, subjeknya bisa berupa benda.',
+    need: 'Tekad merujuk pada tindakan pembicara. Penilaian tentang kebutuhan dapat menyangkut orang lain atau keadaan benda.',
+    regret: 'Yang dinilai bisa tindakan seseorang atau keadaan suatu benda. Klausa lanjutan menjelaskan kenyataan yang mengecewakan.',
+    intent: 'Dalam pola niat di Bab 55, A dilakukan saya atau kami, dan permintaan B ditujukan kepada pendengar. Dalam pola dugaan, A bisa mengenai pihak ketiga atau cuaca.',
+    clue: 'Subjek boleh sama atau berbeda. Bedakan pihak yang diduga mengalami sesuatu dan subjek gejala yang terlihat.',
     one: 'Pola ini bekerja pada satu predikat. Tidak ada aturan penyamaan subjek antarklausa.',
     topic: 'Topik dapat berbeda dari subjek gramatikal.',
     exist: 'Benda yang ada atau tidak ada ditandai 이/가. Pemilik dapat muncul sebagai topik.',
@@ -32,6 +42,12 @@ const grammarLabels = {
     giver: 'Periksa peran pemberi dan penerima. Keduanya tidak dapat ditukar.'
   },
   time: {
+    forecast: 'Rencana memakai dasar tanpa -았/었-. Untuk menduga kejadian lampau, bentuk seperti 도착했을 거예요 (mungkin sudah tiba) atau 도착했을까요? (kira-kira sudah tiba?) juga bisa.',
+    need: 'Penilaian dibuat sekarang mengenai kebutuhan saat ini atau nanti. Penyesalan tentang masa lalu memakai bentuk lain di Bab 52.',
+    modalEnd: 'Akhiran seperti -어요 atau -습니다 menunjukkan ragam tutur. Pada dugaan lampau, letakkan -았/었- sebelum -겠-, seperti 힘들었겠어요 (pasti berat waktu itu).',
+    intentTime: 'Untuk niat, gunakan verba tanpa -았/었- sebelum -(으)ㄹ 테니까. Dugaan dapat merujuk ke masa lalu, seperti 이미 도착했을 테니까 (karena ia mungkin sudah tiba).',
+    clue: 'Untuk dugaan saat ini, gunakan 오는지 atau 좋은지. Dugaan mengenai masa lalu bisa memakai 왔는지. Pertanyaan tentang kemungkinan mendatang memakai 올지.',
+    clueResult: 'Gejala dapat terlihat sekarang atau diamati sebelumnya. Pada pertanyaan tersisip, waktu mengikuti predikat seperti 알아요 atau 확인했어요.',
     none: 'Tidak berlaku. Bagian ini berupa nomina atau partikel, jadi waktu dibawa oleh predikat.',
     single: 'Tidak ada klausa pertama tersendiri. Cek waktu pada predikat yang memakai pola ini.',
     cop: 'Kini memakai bentuk yang ditampilkan. Lampau atau perkiraan memakai bentuk kopula yang berbeda.',
@@ -63,6 +79,10 @@ const grammarLabels = {
     honorific: 'Pada instruksi, tindakan diminta sekarang atau nanti. Jika bentuknya pertanyaan atau pernyataan hormat, waktu ditentukan oleh konjugasi, seperti 오셨어요 untuk lampau.'
   },
   ending: {
+    modalRequest: 'Pernyataan tekad bukan perintah. Bentuk tanya seperti 도와주시겠어요? dapat menyampaikan permintaan sopan.',
+    choice: 'Bentuk tanya bisa menjadi ajakan informal seperti 같이 먹을래요? (Mau makan bersama?). Bentuk pernyataannya mengungkapkan pilihan pembicara.',
+    reasonEPS: 'Dalam soal EPS, hindari perintah dan ajakan langsung setelah -아서/어서 bermakna sebab. Pilih -(으)니까. Batasan ini tidak berlaku untuk makna urutan tindakan.',
+    clue: 'Untuk dugaan sebab, laporkan gejala yang terlihat. Perintah atau ajakan untuk mencari tahu cocok dengan fungsi pertanyaan tersisip.',
     B: 'Bisa diikuti perintah atau ajakan yang sesuai konteks. Periksa apakah pelaku bisa melakukan tindakan yang diminta.',
     Q: 'Dalam fungsi ini, bentuk yang ditampilkan lazimnya pernyataan atau pertanyaan. Untuk memerintah atau mengajak, pilih akhiran yang sesuai.',
     C: 'Bisa menyampaikan permintaan, ajakan, atau larangan sesuai bentuk yang dijelaskan di catatan. Cek apakah bentuknya instruksi langsung atau hanya berfungsi sebagai instruksi dalam dialog.',
@@ -75,10 +95,27 @@ const grammarLabels = {
 const grammarReferences = {
   '25b': [['NIKL · Perbandingan -느라고 dan -기 때문에', 'https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=305840']],
   '49b': [['NIKL · Batasan subjek, waktu, dan modus -느라고', 'https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=305840']],
-  '55a': [['HRD Korea · Bab 55, pola kesesuaian, hlm. 258', 'https://www.hrdkorea.or.kr/download/epstopik/EPS-TOPIK-8.pdf#page=23'], ['NIKL · Arti dan penggunaan 대로', 'https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=48415']],
+  '55a': [['NIKL · Arti dan penggunaan 대로', 'https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=48415']],
   '60a': [['NIKL · -는 바람에 dan akibat yang masih dugaan', 'https://korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&pageIndex=1&qna_seq=308632']],
   'x1': [['Busan University of Foreign Studies · Batasan -고자', 'https://kocw-n.xcache.kinxcdn.com/data/document/2023/bufs/choyungyeong0227/7-1.pdf#page=2']]
 };
+
+// PDF fragments count from page 1 of each HRD download, not the printed volume.
+function patternSources(id) {
+  const dictionary = {
+    x0: [['-ㄹ수록', 74357], ['-을수록', 74356]], x1: [['-고자', 78612]],
+    x2: [['탓', 49276]], x3: [['통 · situasi', 81473]],
+    x4: [['주다', 82136], ['드리다', 61168], ['-시-', 80330]], x5: [['-더니 · penghubung', 85795]]
+  };
+  if (dictionary[id]) return dictionary[id].map(([word, number]) =>
+    [`NIKL · ${word}`, `https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=${number}`]);
+  const chapter = Number(id.slice(0, -1));
+  const starts = [1, 9, 21, 26, 31, 35, 53, 58];
+  const part = starts.filter(start => chapter >= start).length - 1;
+  const page = (chapter - starts[part]) * 10 + (id.endsWith('a') ? 3 : 6);
+  const printed = (chapter <= 30 ? 49 : 15) + (chapter - (chapter <= 30 ? 1 : 31)) * 10 + (id.endsWith('a') ? 3 : 6);
+  return [[`HRD Korea · Jilid ${chapter <= 30 ? 1 : 2}, Bab ${chapter}, hlm. ${printed}`, `https://www.hrdkorea.or.kr/download/epstopik/EPS-TOPIK-${part+2}.pdf#page=${page}`]];
+}
 
 function renderRuleTable(rule, example) {
   const rows = [
@@ -122,7 +159,7 @@ function renderDaero() {
 
 function renderBreakdown(entry, index, ruleId) {
   const choices = index % 2 ? [entry.distractor, entry.answer] : [entry.answer, entry.distractor];
-  const references = grammarReferences[ruleId] || [];
+  const references = [...patternSources(ruleId), ...(grammarReferences[ruleId] || [])];
   return `
     <details class="breakdown">
       <summary>Bedah struktur, batasan, dan soal</summary>
@@ -133,7 +170,7 @@ function renderBreakdown(entry, index, ruleId) {
         <dt>Batasan dan petunjuk konteks</dt><dd>${escapeText(entry.context)}</dd>
         <dt>Bandingkan pola dan cara memilihnya</dt><dd>${escapeText(entry.contrast)}</dd>
       </dl>
-      ${references.length ? `<p class="grammar-references">${references.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${escapeText(label)}</a>`).join('<br>')}</p>` : ''}
+      ${references.length ? `<p class="grammar-references"><b>Rujukan pola</b> · Contoh dan kuis disusun untuk latihan.<br>${references.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${escapeText(label)}</a>`).join('<br>')}</p>` : ''}
       <div class="pattern-check">
         <h4>Uji pilihanmu</h4>
         <p>${escapeText(entry.prompt)}</p>
