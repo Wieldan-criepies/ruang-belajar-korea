@@ -19,3 +19,10 @@
 .pattern-check h4, .grammar-supplement h3 { margin: 0; }
 .pattern-choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .grammar-supplement { min-height: 0; }
+
+.grammar-rules { padding: 10px 15px; border-radius: 8px; background: #eaf2e7; }
+.grammar-rules dt:first-child { margin-top: 0; }
+.breakdown h4 { margin: 15px 0 8px; }
+.breakdown li { line-height: 1.6; }
+.daero-functions { border-left: 3px solid #8eaa86; padding-left: 14px; }
+.daero-functions h5 { font-size: 1rem; margin-bottom: 4px; }
