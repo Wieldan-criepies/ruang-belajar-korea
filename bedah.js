@@ -117,7 +117,7 @@ function patternSources(id) {
   return [[`HRD Korea · Jilid ${chapter <= 30 ? 1 : 2}, Bab ${chapter}, hlm. ${printed}`, `https://www.hrdkorea.or.kr/download/epstopik/EPS-TOPIK-${part+2}.pdf#page=${page}`]];
 }
 
-function renderRuleTable(rule, example) {
+function renderRuleTable(rule, example, id, entry) {
   const rows = [
     ['Jenis kata', grammarLabels.attachment[rule.attachment], example.attachment],
     ['Subjek', grammarLabels.subject[rule.subject], example.subject],
@@ -133,10 +133,7 @@ function renderRuleTable(rule, example) {
       <p lang="ko">${escapeText(example.korean)}</p>
       <p>${escapeText(example.translation)}</p>
     </div>
-    <dl class="grammar-rules">${rows.map(([label, ruleText, evidence]) => `
-      <dt>${label}</dt>
-      <dd>${ruleText}<span class="rule-evidence"><b>Pada contoh</b> · ${escapeText(evidence)}</span></dd>
-    `).join('')}</dl>
+    ${ruleRows(rows,rule,id,entry)}
     <p><b>Periksa di soal</b> · ${escapeText(rule.note)}</p>`;
 }
 
@@ -161,9 +158,9 @@ function renderBreakdown(entry, index, ruleId) {
   const choices = index % 2 ? [entry.distractor, entry.answer] : [entry.answer, entry.distractor];
   const references = [...patternSources(ruleId), ...(grammarReferences[ruleId] || [])];
   return `
-    <details class="breakdown">
+    <details class="breakdown" data-id="${ruleId}">
       <summary>Bedah struktur, batasan, dan soal</summary>
-      ${renderRuleTable(grammarRules[ruleId], grammarExamples[ruleId])}
+      ${renderRuleTable(grammarRules[ruleId], grammarExamples[ruleId], ruleId, entry)}
       ${ruleId === '55a' ? renderDaero() : ''}
       <dl>
         <dt>Struktur dan aturan bentuk</dt><dd>${escapeText(entry.structure)}</dd>
@@ -214,6 +211,7 @@ document.querySelector('main').addEventListener('click', event => {
   }
 
   const answer = [...choices].find(choice => choice.dataset.correct === 'true');
+  record(check.closest('.breakdown').dataset.id,answer===button,button.textContent.trim());
   answer.classList.add('correct');
   if (answer !== button) button.classList.add('wrong');
   for (const choice of choices) choice.disabled = true;

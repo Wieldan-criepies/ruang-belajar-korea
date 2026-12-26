@@ -32,6 +32,7 @@ function answerPractice(button) {
   const question = practiceSet[practiceIndex];
   const selected = Number(button.dataset.choice);
   const isCorrect = selected === question.correct;
+  record(question.key || 'q'+practiceQuestions.indexOf(question),isCorrect,question.options[selected].label);
   if (isCorrect) practiceScore += 1;
   else missedQuestions.push(question);
 
@@ -47,7 +48,7 @@ function answerPractice(button) {
       <p><strong lang="ko">${escapeText(question.model)}</strong></p>
       <p>${escapeText(question.rule)}</p>
       <ol>${question.options.map((option, index) => `
-        <li><b>${index === question.correct ? 'Tepat. ' : ''}</b>${escapeText(option.reason)}</li>
+        <li><b>${index === question.correct ? 'Tepat. ' : ''}</b>${escapeText(option.label)} · ${escapeText(option.reason)}</li>
       `).join('')}</ol>
     </div>
     <button class="done marked" data-next>${practiceIndex + 1 === practiceSet.length ? 'Lihat skor' : 'Soal berikutnya'}</button>`;
