@@ -99,3 +99,14 @@ dt{font-weight:800;margin:16px 0 4px}dd{margin:0;color:var(--muted)}
  .metrics a{padding:10px;gap:7px}.metrics i{width:30px;height:34px}.metrics i svg{width:18px}
  .lesson{padding:14px}.pattern{padding:12px}.rules span{font-size:12px;padding:5px}
 }
+
+.function-list{margin:14px 0}
+.reading{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 14px}
+.reading[open]{border-color:var(--accent)}
+.reading summary{line-height:1.5}
+.reading-example{padding:12px;background:var(--soft);border-radius:10px;color:var(--ink)}
+.reading-example small{display:block;font-size:1rem;margin-top:6px}
+.reading dl{display:grid;grid-template-columns:minmax(100px,26%) 1fr;gap:0 14px}
+.reading dt,.reading dd{border-top:1px solid var(--line);padding:9px 0;margin:0}
+.reading-tip{font-size:.94rem}
+@media(max-width:600px){.reading dl{display:block}.reading dt{padding:9px 0 0}.reading dd{padding:2px 0 10px;border:0}.reading{padding:0 10px}}

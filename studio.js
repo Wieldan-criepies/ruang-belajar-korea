@@ -131,29 +131,23 @@ function progress(){
  ${filtered.reverse().map(e=>{const q=makeQuiz(e.k);return `<details class="mistake"><summary>${esc(nameOf(e.k))} · ${cats[e.category]} · ${e.date} ${s.last[e.k].right?'✓ Sudah diperbaiki':''}</summary>
  <p>${esc(q.prompt)}</p><p class="bad">Pilihanmu · ${esc(e.picked)}</p><p class="good">Jawaban · ${esc(q.options[q.correct].label)}</p><p>${esc(q.rule)}</p><button data-replay="${e.k}">Ulangi soal</button> ${pattern(e.k)==='food'?'':`<a href="#pola-${pattern(e.k)}">Baca pola</a>`}</details>`}).join('')}</div>`
 }
-const summaryTimes={bare:'Dasar tanpa -았/었- atau -겠-',single:'Satu predikat',none:'Tanpa klausa terpisah',past:'Lampau',future:'Rencana atau dugaan',free:'Sesuai konteks',complete:'Sudah selesai',realized:'Hasil nyata',reported:'Dampak atau usaha',request:'Sekarang atau nanti'};
-function ruleRows(rows,r,id,e){
- const labels=[r.attachment,r.subject==='same'?'Pelaku sama':r.subject==='either'?'Bisa berbeda':'Cek pelaku',summaryTimes[r.first]||'Cek bentuk',summaryTimes[r.second]||'Cek waktu',{B:'Bisa',X:'Hindari',reasonEPS:'Hindari',C:'Cek fungsi',Q:'Berita atau tanya'}[r.ending]||'Cek konteks'];
- if(id==='49b'){
-  labels[0]='V saja · bukan A atau N';
-  labels[2]='Tanpa -았/었- dan -겠-';
-  labels[3]='Lampau bisa';
-  labels[4]='Tidak untuk instruksi';
- }
- const samples=[
+function ruleRows(rows,id,e){
+  const contrasts=[
  ['서류를 정리하느라고 늦었어요.','서류가 많느라고 늦었어요.','정리하다 adalah kegiatan. 많다 menyatakan sifat. Untuk menyatakan dokumen banyak, gunakan 서류가 많아서 늦었어요.'],
  ['제가 일하느라고 전화를 못 받았어요.','제가 일하느라고 동생이 전화를 못 받았어요.','Dalam pola dasar ini, orang yang sibuk juga yang gagal menjawab telepon.'],
  ['어제 일하느라고 못 갔어요.','어제 일했느라고 못 갔어요.','Penanda lampau cukup pada 못 갔어요.'],
  ['어제 일하느라고 못 갔어요.','어제 일하느라고 내일 못 갔어요.','내일 bertentangan dengan laporan lampau 못 갔어요 dalam konteks ini.'],
  ['일하느라고 못 갔어요.','일하느라고 가지 마세요.','B menyatakan dampak kegiatan, bukan larangan atau ajakan.']
- ];
- const filled=x=>e.prompt.replace('___',x);
- return '<div class="rules">'+rows.map(([label,rule,example],i)=>{
- const [yes,no,why]=id==='49b'?samples[i]:[filled(e.answer),filled(e.distractor),e.reason];
- const flag=i===4&&['X','reasonEPS'].includes(r.ending)?'bad':i===0||i===4&&r.ending==='B'?'good':'check';
- return `<details><summary>${label}<span class="${flag}">${flag==='bad'?'×':flag==='good'?'✓':'◆'} ${labels[i]}</span></summary><p>${rule}</p><p class="rule-evidence"><b>Pada contoh</b> · ${esc(example)}</p>
- <details class="pair"><summary>Bandingkan jawaban untuk pola ini</summary><p class="good">✓ ${esc(yes)}</p><p class="bad">× Kurang tepat untuk soal ini · ${esc(no)}</p><p>${esc(why)}</p></details></details>`
- }).join('')+'</div>';
+];
+  const samples=rows.map(([label,example],i)=>{
+    const [yes,no,why]=contrasts[i];
+    const extra=id==='49b'?`<p class="good">✓ ${yes}</p><p class="bad">× ${no}</p><p>${why}</p>`:'';
+    return `<details><summary>${label}</summary><p class="rule-evidence">${esc(example)}</p>${extra}</details>`;
+  }).join('');
+  const fill=x=>esc(e.prompt.replace('___',x));
+  return `<div class="rules">${samples}<details class="pair"><summary>Bandingkan jawaban untuk pola ini</summary>
+    <p class="good">✓ ${fill(e.answer)}</p><p class="bad">× Kurang tepat untuk soal ini · ${fill(e.distractor)}</p>
+    <p>${esc(e.reason)}</p></details></div>`;
 }
 
 function go(hash){

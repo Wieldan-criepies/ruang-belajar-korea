@@ -135,7 +135,7 @@ const patternBreakdowns = {
     "reason": "Untuk menyebut keberadaan nenek dengan hormat, gunakan bentuk khusus 계시다."
   },
   "8b": {
-    "structure": "Dasar V/A + -고. Pada rangkaian netral, waktu keseluruhan sering terbaca dari predikat akhir. Untuk nomina gunakan N이고. 저는 학생이고 형은 회사원이에요 berarti “Saya pelajar dan kakak laki-laki saya karyawan.”",
+    "structure": "Pemerincian memakai V/A-고 atau N이고. Urutan waktu memakai V-고, dengan pelaku yang sama dan waktu pada B. Untuk nomina, 저는 학생이고 형은 회사원이에요 berarti “Saya pelajar dan kakak laki-laki saya karyawan.”",
     "context": "Cari gabungan dua sifat atau beberapa tindakan. Jika ada kontras jelas, cek -지만.",
     "contrast": "조용하고 깨끗해요 menambahkan sifat. 작지만 깨끗해요 mengakui kontras.",
     "prompt": "이 방은 넓___ 밝아요. 두 가지 장점을 나열합니다.",
@@ -441,8 +441,8 @@ const patternBreakdowns = {
     "reason": "물어보러 menunjukkan tujuan datang. 물어봐서 menyatakan alasan atau urutan yang tidak sesuai konteks."
   },
   "25b": {
-    "structure": "V/A + -기 때문에, N + 때문에. Bentuk -았/었기 때문에 menyatakan sebab lampau. Subjek dua klausa bisa berbeda.",
-    "context": "Cari sebab netral atau faktual. Jika sebab adalah kegiatan yang menyita waktu pelaku yang sama, -느라고 bisa memberi nuansa khusus. Untuk memberi perintah atau ajakan dengan alasan langsung, -(으)니까 sering lebih alami dalam soal dasar. Konteks menentukan kecocokannya.",
+    "structure": "V/A-기 때문에. N 때문에 menunjukkan sumber penyebab, sedangkan N(이)기 때문에 berarti karena berstatus N. Contoh 학생이기 때문에 berarti karena ia pelajar.",
+    "context": "Untuk soal dengan instruksi atau ajakan langsung berdasarkan sebab, pilih -(으)니까. K-Center menolak bentuk tersebut setelah -기 때문에. Untuk sebab yang berupa aktivitas menyita waktu, periksa -느라고.",
     "contrast": "비가 왔기 때문에 늦었어요 memakai sebab lampau. 비가 오는 바람에 늦었어요 menyoroti sebuah gangguan.",
     "prompt": "어제 도로가 ___ 회사 버스가 돌아갔습니다. Laporan sebab yang sudah terjadi.",
     "answer": "막혔기 때문에",
@@ -667,7 +667,7 @@ const patternBreakdowns = {
   },
   "38a": {
     "structure": "V-(으)면서 menghubungkan tindakan serentak. A-(으)면서 menyandingkan sifat pada subjek yang sama. 이 가방은 가벼우면서 튼튼해요 berarti “Tas ini ringan sekaligus kuat.” 가볍다 → 가벼우면서.",
-    "context": "Untuk makna “sambil”, cari dua tindakan yang bertumpang tindih dan biasanya dilakukan orang yang sama. Untuk dua pelaku yang menjalani aktivitas berbeda pada saat yang sama, -는 동안 lebih tepat. -(으)면서 juga dapat menyatakan kontras seperti 알면서 왜 물어요?.",
+    "context": "Untuk tindakan serentak dengan -(으)면서, kedua pelaku sama. Jika dua orang melakukan tugas berbeda dalam rentang waktu yang bertumpang tindih, pilih -는 동안.",
     "contrast": "설명서를 읽으면서 메모해요 terjadi bersamaan. 읽다가 메모해요 mengalihkan fokus dari aktivitas pertama saat sedang berlangsung.",
     "prompt": "일과 통화를 동시에 하면 위험합니다. ___ 통화하지 마세요.",
     "answer": "작업하면서",
@@ -874,7 +874,7 @@ const patternBreakdowns = {
   },
   "49b": {
     "structure": "V-느라고. Pada pola ujian biasanya tanpa -았/었- dan -겠-. ㄹ dasar gugur sebelum ㄴ, misalnya 만들다 → 만드느라고.",
-    "context": "Pelaku kedua klausa umumnya sama. Kegiatan pertama menyita waktu atau tenaga, dengan hasil seperti 못 했어요. Perintah atau ajakan di belakang bukan pasangan lazim.",
+    "context": "Untuk pola kegiatan manusia, cocokkan pelaku kedua bagian. 쓰느라고 memakai dasar 쓰-. Hasil seperti 못 했어요 melaporkan hal yang tidak sempat dilakukan.",
     "contrast": "제가 정리하느라고 전화를 못 받았어요. 동료가 정리했기 때문에 제가 늦었어요 memakai sebab netral ketika subjek berbeda.",
     "prompt": "저는 보고서를 ___ 전화를 못 받았어요. (만들다)",
     "answer": "만드느라고",
@@ -937,7 +937,7 @@ const patternBreakdowns = {
   },
   "53a": {
     "structure": "V-았/었더니 + temuan/hasil yang dialami setelah aksi. Dalam pemakaian umum subjek klausa pertama sering pembicara ketika menyampaikan pengalaman sendiri.",
-    "context": "Cari penanda bahwa pelaku sudah mencoba atau mengalami sesuatu, kemudian menemukan hasil. Bedakan dari -아/어 보면 untuk perkiraan hasil jika dicoba.",
+    "context": "Cari pengamatan yang sudah terjadi. Reaksi lawan bicara dan fakta yang ditemukan memiliki subjek yang berbeda dari pelaku A. Akibat dapat dialami pelaku sendiri. Bandingkan dengan -아/어 보면 untuk perkiraan hasil jika dicoba.",
     "contrast": "열어 봤더니 비어 있었어요 menceritakan temuan. 열어 보면 알 수 있어요 menyatakan apa yang akan diketahui jika dicoba.",
     "prompt": "어제 상자를 ___ 안에 물건이 하나도 없었어요.",
     "answer": "열었더니",
@@ -1113,14 +1113,14 @@ const extraBreakdowns = [
     "form": "-는/-(으)ㄴ 탓에 · N 탓에"
   },
   {
-    "structure": "V-는 통에, atau N 통에 pada pemakaian tertentu seperti 전쟁 통에. 통 adalah nomina terikat dan ditulis terpisah.",
+    "structure": "Gunakan V-는 통에 untuk aktivitas yang sedang mengganggu, V-(으)ㄴ 통에 untuk kejadian yang telah berlangsung. Pisahkan 통에 dari pewatasnya.",
     "context": "Menyoroti gangguan atau kekacauan yang membuat terjadi hasil buruk. Bentuk umum ini memakai -는, bahkan ketika predikat utama lampau.",
     "contrast": "사람들이 떠드는 통에 못 들었어요 menyoroti gangguan ribut. 떠들었기 때문에 못 들었어요 menyatakan sebab lampau secara lebih netral.",
     "prompt": "안내 방송을 들어야 했는데 사람들이 ___ 내용을 놓쳤어요.",
     "answer": "떠드는 통에",
     "distractor": "떠들었는 통에",
     "reason": "-는 통에 memakai 떠드는. Bentuk lampau -었- bisa muncul dalam 떠들었기 때문에.",
-    "form": "-는 통에"
+    "form": "-는/(으)ㄴ 통에"
   },
   {
     "structure": "주다 → 줬어요. 드리다 → 드렸어요 menghormati penerima dengan merendahkan tindakan pemberi. 주시다 → 주셨어요 menghormati pemberi.",
