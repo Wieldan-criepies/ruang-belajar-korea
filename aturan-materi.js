@@ -663,10 +663,10 @@ const grammarRules = {
   },
   "50a": {
     "functions": [
-      "Beralih di tengah kegiatan atau keadaan",
-      "Menunjukkan tindakan yang dapat berakibat buruk"
+      "-다가1 · Menghentikan A atau beralih ke tindakan B",
+      "-다가2 · Menyatakan tindakan yang menimbulkan akibat tak disengaja"
     ],
-    "note": "가다가 전화하세요 dapat meminta tindakan saat dalam perjalanan. Untuk tindakan pertama yang selesai lalu beralih, cek 갔다가."
+    "note": "Periksa fungsi sebelum menilai akhir kalimat. K-Center membolehkan perintah dan ajakan untuk peralihan tindakan (-다가1). Untuk akibat tak disengaja (-다가2), keduanya tidak boleh. Lihat catatan terakhir pada bagian 유사 문법 di entri -다가2. Untuk peralihan setelah A selesai, cek -았/었다가 di Bab 51."
   },
   "50b": {
     "functions": [

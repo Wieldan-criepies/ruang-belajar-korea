@@ -883,8 +883,8 @@ const patternBreakdowns = {
   },
   "50a": {
     "structure": "V-다가 umumnya menunjukkan satu aksi sedang berlangsung lalu terjadi perubahan atau aksi lain. Pada keadaan, 날씨가 흐리다가 맑아졌어요 berarti “Cuacanya sempat mendung lalu cerah.”",
-    "context": "Cari apakah tindakan pertama masih berlangsung ketika terganggu atau dialihkan. Jika sudah selesai lalu berbalik, cek -았다가/었다가.",
-    "contrast": "쓰다가 멈췄어요 = berhenti saat menulis. 썼다가 지웠어요 = menulis dulu, kemudian menghapus.",
+    "context": "Bedakan peralihan dari sebab. Jika B adalah kegiatan berikutnya yang bisa dipilih, seperti berhenti berjalan untuk beristirahat, perintah atau ajakan dimungkinkan. Jika B adalah akibat yang tidak diniatkan, seperti terjatuh karena terus berlari, akhiri dengan laporan atau perkiraan. Untuk peralihan setelah A selesai, cek -았/었다가.",
+    "contrast": "쓰다가 멈췄어요 = berhenti saat menulis. 썼다가 지웠어요 = menulis dulu, kemudian menghapus. 그렇게 뛰다가 넘어지겠어요 = kalau terus berlari begitu, kamu bisa jatuh. Kalimat terakhir berfungsi memperingatkan lewat perkiraan.",
     "prompt": "저는 보고서를 쓰는 도중에 잠시 일을 멈추고 전화를 받았어요. 보고서를 ___ 전화를 받았어요.",
     "answer": "쓰다가",
     "distractor": "다 쓴 후에",

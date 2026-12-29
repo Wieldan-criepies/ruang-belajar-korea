@@ -888,7 +888,7 @@ const grammarExamples = {
     "subject": "Saya pelaku kedua aktivitas pada contoh ini.",
     "first": "쓰다가 menunjukkan proses menulis masih berlangsung saat beralih.",
     "second": "받았어요 menempatkan aksi berikutnya di masa lalu.",
-    "ending": "가다가 필요하면 연락하세요. (Jika perlu saat dalam perjalanan, hubungi saya.) dapat mengandung instruksi."
+    "ending": "Pada fungsi peralihan, 걷다가 잠깐 쉬세요 berarti “Berjalanlah dulu lalu beristirahat sebentar” dan 걷다가 잠깐 쉽시다 berarti “Mari berjalan dulu lalu beristirahat sebentar”. Untuk fungsi akibat tak disengaja, perintah dan ajakan tidak digunakan."
   },
   "50b": {
     "korean": "민수 씨가 어제 잠을 못 잤대요.",

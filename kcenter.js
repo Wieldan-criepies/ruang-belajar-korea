@@ -2407,12 +2407,12 @@ const readings = {
       "same",
       "bare",
       "both",
-      "Beralih di tengah kegiatan atau keadaan",
+      "-다가1 · Menghentikan A atau beralih ke tindakan B",
       "책을 읽다가 잠이 들었어요.",
       "Saya tertidur ketika sedang membaca.",
       [
-        "가다가 잠깐 쉬세요",
-        "가다가 잠깐 쉽시다"
+        "걷다가 잠깐 쉬세요",
+        "걷다가 잠깐 쉽시다"
       ]
     ],
     [
@@ -2420,8 +2420,8 @@ const readings = {
       "V",
       "same",
       "risk",
-      "report",
-      "Menunjukkan tindakan yang dapat berakibat buruk",
+      "dagaCause",
+      "-다가2 · Menyatakan tindakan yang menimbulkan akibat tak disengaja",
       "그렇게 뛰다가 넘어지겠어요.",
       "Kalau terus berlari begitu, kamu bisa jatuh.",
       null
