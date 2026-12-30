@@ -33,7 +33,7 @@ function renderRuleTable(rule, example, id, entry) {
   ];
   return `
     <h4>${readings[id].length} pembahasan fungsi dan konteks</h4>
-    <p class="reading-tip">Buka tiap penggunaan untuk memeriksa aturan dan contohnya. A berarti bagian awal, B berarti bagian berikutnya. Kalimat sederhana bisa hanya memiliki satu predikat. Contoh buatan sendiri. Tautan K-Center merujuk ke dasar pembahasan, termasuk bagian 확장 (perluasan) dan 유사 문법 (perbandingan).</p>
+    <p class="reading-tip">Buka tiap penggunaan untuk memeriksa aturan dan contohnya. A berarti bagian awal, B berarti bagian berikutnya. Kalimat sederhana bisa hanya memiliki satu predikat. Periksa perintah dan ajakan secara terpisah. “Belum terkonfirmasi” berarti bukti untuk fungsi itu belum cukup. Jangan mencoret pilihan hanya karena sumber tidak menyebutnya. Contoh latihan dan terjemahan disusun untuk belajar.</p>
     ${renderFunctions(id)}
     <div class="grammar-example">
       <h4>Bedah satu contoh</h4>

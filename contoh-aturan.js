@@ -141,7 +141,7 @@ const grammarExamples = {
     "subject": "Pelaku kedua tindakan adalah kelompok yang diajak.",
     "first": "서류를 확인하고 menyebut tindakan pertama tanpa penanda waktu mandiri.",
     "second": "제출합시다 menyatakan ajakan untuk tindakan selanjutnya.",
-    "ending": "-고 bisa mengantar klausa yang berakhir dengan ajakan, seperti pada contoh."
+    "ending": "Pada contoh ini ajakan berasal dari akhir kalimat. Periksa dulu apakah -고 memerinci atau mengurutkan tindakan."
   },
   "9a": {
     "korean": "따뜻한 물 한 잔 주세요.",
@@ -384,7 +384,7 @@ const grammarExamples = {
     "subject": "자료가 subjek A; para peserta memulai rapat.",
     "first": "A memakai lampau untuk kondisi yang sudah tercapai.",
     "second": "B menyerukan rapat mulai sekarang.",
-    "ending": "시작합시다 membuktikan ajakan bisa mengikuti alasan ini."
+    "ending": "시작합시다 mengajak memulai. Ini -(으)니까 untuk alasan, bukan -(으)니까 untuk penemuan."
   },
   "22b": {
     "korean": "점검이 끝난 후에 기계를 켜세요.",
@@ -492,7 +492,7 @@ const grammarExamples = {
     "subject": "Kelompok yang diajak menuntaskan pemeriksaan dan berangkat.",
     "first": "마치고 나서 menekankan selesai dulu, tanpa penanda lampau.",
     "second": "출발합시다 menjadi langkah berikutnya.",
-    "ending": "Ajakan dimungkinkan pada klausa akhir."
+    "ending": "Pada contoh latihan ini, ajakan berada di akhir kalimat. Periksa rujukan fungsi di atas sebelum menggeneralisasi."
   },
   "28b": {
     "korean": "저는 이 기계를 작동시킬 줄 알아요.",
@@ -888,7 +888,7 @@ const grammarExamples = {
     "subject": "Saya pelaku kedua aktivitas pada contoh ini.",
     "first": "쓰다가 menunjukkan proses menulis masih berlangsung saat beralih.",
     "second": "받았어요 menempatkan aksi berikutnya di masa lalu.",
-    "ending": "Pada fungsi peralihan, 걷다가 잠깐 쉬세요 berarti “Berjalanlah dulu lalu beristirahat sebentar” dan 걷다가 잠깐 쉽시다 berarti “Mari berjalan dulu lalu beristirahat sebentar”. Untuk fungsi akibat tak disengaja, perintah dan ajakan tidak digunakan."
+    "ending": "받았어요 melaporkan tindakan lampau. Untuk peralihan yang disengaja, bandingkan 걷다가 잠깐 쉬세요 (berjalanlah dulu lalu istirahat sebentar). Larangan perintah dan ajakan dalam kolom kanan tabel ⑥ berlaku untuk akibat tak disengaja."
   },
   "50b": {
     "korean": "민수 씨가 어제 잠을 못 잤대요.",

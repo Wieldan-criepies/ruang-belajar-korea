@@ -110,3 +110,9 @@ dt{font-weight:800;margin:16px 0 4px}dd{margin:0;color:var(--muted)}
 .reading dt,.reading dd{border-top:1px solid var(--line);padding:9px 0;margin:0}
 .reading-tip{font-size:.94rem}
 @media(max-width:600px){.reading dl{display:block}.reading dt{padding:9px 0 0}.reading dd{padding:2px 0 10px;border:0}.reading{padding:0 10px}}
+
+.source-note,.practice-note{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:12px 0;overflow-wrap:anywhere}
+.source-note{background:var(--soft);border-inline-start:4px solid var(--accent)}
+.source-note summary,.practice-note summary{cursor:pointer;font-weight:700;padding:12px 0}
+.source-note p,.practice-note p{margin:0 0 12px}
+.reading dd .evidence-label{display:block;font-size:.9rem;margin-bottom:3px;color:var(--ink)}

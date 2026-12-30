@@ -554,7 +554,7 @@ const readings = {
     [
       "749",
       "V",
-      "same",
+      "sequenceGo",
       "bare",
       "both",
       "Mengurutkan tindakan satu pelaku",
@@ -924,8 +924,8 @@ const readings = {
       "도착했을 때 전화했어요.",
       "Saat sudah tiba, saya menelepon.",
       [
-        "도착할 때 연락하세요",
-        "도착할 때 연락합시다"
+        "역에 도착할 때 전화하세요",
+        "역에 도착할 때 서로 연락합시다"
       ]
     ],
     [
@@ -1045,8 +1045,8 @@ const readings = {
       "사과를 깎아서 나눠 먹읍시다.",
       "Mari kupas apel lalu makan bersama.",
       [
-        "빵을 잘라서 드세요",
-        "빵을 잘라서 먹읍시다"
+        "이 길을 건너서 왼쪽으로 가세요",
+        "빵을 잘라서 나눠 먹읍시다"
       ]
     ]
   ],
@@ -1147,7 +1147,7 @@ const readings = {
       "V",
       "discovery",
       "found",
-      "report",
+      "found",
       "Menemukan fakta sesudah melakukan sesuatu",
       "문을 여니까 고양이가 있었어요.",
       "Begitu saya membuka pintu, ternyata ada kucing.",
@@ -1270,9 +1270,9 @@ const readings = {
     [
       "155",
       "N",
-      "either",
+      "causeNoun",
       "nouncause",
-      "because",
+      "causeNoun",
       "Menyebut penyebab berupa nomina",
       "폭설 때문에 길이 막혔어요.",
       "Jalan macet karena salju lebat.",
@@ -1825,8 +1825,8 @@ const readings = {
       "걸으면서 전화하지 마세요.",
       "Jangan menelepon sambil berjalan.",
       [
-        "일하면서 메모하세요",
-        "일하면서 메모합시다"
+        "수업을 들으면서 휴대전화를 사용하지 마세요",
+        "함께 걸으면서 이야기합시다"
       ]
     ],
     [
@@ -2058,7 +2058,7 @@ const readings = {
       "V",
       "me",
       "tentative",
-      "report",
+      "tentativeEnd",
       "Menyampaikan niat sementara di akhir kalimat dengan -을까 봐요",
       "주말에는 집에서 쉴까 봐요.",
       "Saya sedang berpikir untuk beristirahat di rumah akhir pekan ini.",
@@ -2170,6 +2170,17 @@ const readings = {
         "배가 부르도록 드세요",
         "목이 쉬도록 응원합시다"
       ]
+    ],
+    [
+      "112",
+      "V",
+      "listener",
+      "finalDorok",
+      "finalDorok",
+      "Memberi instruksi tegas dengan -도록 di akhir kalimat",
+      "조용히 자습하도록.",
+      "Belajarlah sendiri dengan tenang. Ragam instruksi tegas di kelas.",
+      null
     ]
   ],
   "45a": [
@@ -2269,7 +2280,7 @@ const readings = {
       "제가 요리하는 동안 동생은 청소했어요.",
       "Selama saya memasak, adik bersih-bersih.",
       [
-        "기다리는 동안 앉아 계세요",
+        "영화를 보는 동안에는 전화기를 꺼 주세요",
         "기다리는 동안 차를 마십시다"
       ]
     ],
@@ -2305,10 +2316,21 @@ const readings = {
       "V",
       "shared",
       "aux",
-      "report",
+      "agreed",
       "Menetapkan kesepakatan bersama",
       "우리는 금요일에 만나기로 했어요.",
       "Kami sepakat bertemu hari Jumat.",
+      null
+    ],
+    [
+      "156",
+      "V",
+      "us",
+      "proposePlan",
+      "invite",
+      "Mengusulkan kesepakatan dengan -기로 하자",
+      "내일부터는 일찍 일어나기로 하자.",
+      "Mari kita sepakat untuk bangun pagi mulai besok.",
       null
     ]
   ],
@@ -2420,14 +2442,11 @@ const readings = {
       "daga",
       "transition",
       "transition",
-      "both",
+      "transition",
       "-다가1 · Menghentikan A atau beralih ke tindakan B",
-      "책을 읽다가 잠이 들었어요.",
-      "Saya tertidur ketika sedang membaca.",
-      [
-        "여기에서 놀다가 가라",
-        "조금 더 놀다가 집에 가자"
-      ]
+      "책을 읽다가 전화를 받았어요.",
+      "Saya berhenti membaca sebentar untuk menerima telepon.",
+      null
     ],
     [
       "165",

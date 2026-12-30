@@ -61,7 +61,7 @@ const grammarRules = {
     "functions": [
       "Menentukan waktu kejadian"
     ],
-    "note": "어제·오늘·내일 umumnya tanpa 에. 두 시간 lebih sering berarti durasi, bukan titik waktu."
+    "note": "어제·오늘·내일 umumnya tanpa 에. 두 시간 lebih sering berarti durasi, bukan titik waktu. Untuk waktu relatif seperti 어제, 오늘 dan 내일, gunakan tanpa 에. Bandingkan 내일 만나요 dengan 세 시에 만나요."
   },
   "5b": {
     "functions": [
@@ -124,7 +124,7 @@ const grammarRules = {
       "Menunjukkan pendamping",
       "Menandai pihak pembanding"
     ],
-    "note": "Dalam 문장 친구하고 가세요, yang menerima perintah adalah lawan bicara. 친구 adalah pendamping, bukan subjek tambahan."
+    "note": "Dalam 문장 친구하고 가세요, yang menerima perintah adalah lawan bicara. 친구 adalah pendamping, bukan subjek tambahan. 하고 menghubungkan nomina. Untuk menyambung dua kalimat terpisah, gunakan 그리고."
   },
   "10a": {
     "functions": [
@@ -152,7 +152,7 @@ const grammarRules = {
     "functions": [
       "Menyatakan kesediaan atau janji kepada pendengar"
     ],
-    "note": "Gunakan orang pertama dan tindakan yang bisa dikendalikan. Jangan pakai bentuk tanya. Untuk menanyakan kesediaan pendengar pilih 해 주시겠어요?"
+    "note": "Gunakan orang pertama dan tindakan yang bisa dikendalikan. Jangan pakai bentuk tanya. Untuk menanyakan kesediaan pendengar pilih 해 주시겠어요? Janji -(으)ㄹ게요 diucapkan oleh pelaku dan berupa pernyataan. Untuk menanyakan kesediaan pendengar, pilih 도와줄래요?"
   },
   "12a": {
     "functions": [
@@ -251,7 +251,7 @@ const grammarRules = {
     "functions": [
       "Mencoba tindakan"
     ],
-    "note": "먹어 보세요 sah sebagai permintaan mencoba. 먹어 봤어요 menyatakan pengalaman lampau."
+    "note": "먹어 보세요 sah sebagai permintaan mencoba. 먹어 봤어요 menyatakan pengalaman lampau. K-Center menilai pengulangan 보다 dengan -아/어 보다 kurang alami. Untuk mencoba menonton, utamakan 한번 보세요."
   },
   "19b": {
     "functions": [
@@ -263,7 +263,7 @@ const grammarRules = {
     "functions": [
       "Menunjukkan kegiatan sedang berlangsung"
     ],
-    "note": "읽고 있었어요 menempatkan proses di masa lampau. Untuk menyuruh mempertahankan kegiatan, bentuk seperti 계속 읽고 계세요 dapat muncul."
+    "note": "읽고 있었어요 menempatkan proses di masa lampau. Untuk menyuruh mempertahankan kegiatan, bentuk seperti 계속 읽고 계세요 dapat muncul. Bedakan 의자에 천천히 앉고 있어요 (proses mengambil posisi duduk) dengan 앉아 있어요 (sudah duduk). Untuk keadaan yang berlangsung, pilih bentuk kedua."
   },
   "20b": {
     "functions": [
@@ -327,7 +327,7 @@ const grammarRules = {
     "functions": [
       "Menyebut tujuan perpindahan pelaku"
     ],
-    "note": "Gunakan tujuan berupa tindakan positif. Orang yang melakukan tindakan itu juga yang bergerak. Jangan menyamakan -으러 dengan -으려고."
+    "note": "Gunakan tujuan berupa tindakan positif. Orang yang melakukan tindakan itu juga yang bergerak. Jangan menyamakan -으러 dengan -으려고. Jika yang disangkal adalah perjalanan, taruh negasi di B. 밥을 먹으러 가지 않았어요 berarti tidak pergi untuk makan."
   },
   "25b": {
     "functions": [
@@ -361,7 +361,7 @@ const grammarRules = {
     "functions": [
       "Menyatakan pengalaman mencoba sesuatu"
     ],
-    "note": "Jika belum pernah, pakai 해 본 적이 없어요. Jika menyuruh mencoba, ubah akhir menjadi 해 보세요."
+    "note": "Jika belum pernah, pakai 해 본 적이 없어요. Jika menyuruh mencoba, ubah akhir menjadi 해 보세요. Untuk pengalaman, pilih kegiatan yang pernah dicoba. K-Center menghindari pengulangan 봐 봤어요 untuk verba 보다."
   },
   "28a": {
     "functions": [
@@ -422,14 +422,14 @@ const grammarRules = {
       "Mengingatkan fakta yang dianggap sudah diketahui",
       "Meminta persetujuan dengan intonasi naik"
     ],
-    "note": "Untuk rencana gunakan 갈 거잖아요. Hindari -겠- dan -더- langsung sebelum -잖아요."
+    "note": "Untuk rencana gunakan 갈 거잖아요. Hindari -겠- dan -더- langsung sebelum -잖아요. Untuk bentuk yang diajarkan, pertahankan -잖아요. Jangan mengganti 요 dengan 습니다."
   },
   "32b": {
     "functions": [
       "Melakukan tindakan dan mempertahankan hasilnya",
       "Menyiapkan hasil untuk dipakai kemudian"
     ],
-    "note": "열어 놓았어요 untuk tindakan lampau, 열어 놓을게요 untuk janji, 열어 놓으세요 untuk permintaan. 열려 있어요 hanya menyatakan keadaan."
+    "note": "열어 놓았어요 untuk tindakan lampau, 열어 놓을게요 untuk janji, 열어 놓으세요 untuk permintaan. 열려 있어요 hanya menyatakan keadaan. Hindari menumpuk 놓다 dengan -아/어 놓다. Gunakan 미리 준비해 놓았어요 untuk persiapan yang hasilnya dipertahankan."
   },
   "33a": {
     "functions": [
@@ -559,7 +559,7 @@ const grammarRules = {
       "Mengkhawatirkan kemungkinan lalu mengambil langkah pencegahan",
       "Menyampaikan niat sementara di akhir kalimat dengan -을까 봐요"
     ],
-    "note": "늦을까 봐 뛰었어요: khawatirnya bisa baru/ada sebelumnya, tindakan utama lampau. Sudah terjadi dapat diduga dengan bentuk seperti 잊었을까 봐."
+    "note": "늦을까 봐 뛰었어요: khawatirnya bisa baru/ada sebelumnya, tindakan utama lampau. Sudah terjadi dapat diduga dengan bentuk seperti 잊었을까 봐. Larangan perintah dan ajakan di 제약 정보 ② berlaku pada niat sementara -을까 보다1. Pisahkan dari kekhawatiran -을까 보다2."
   },
   "42b": {
     "functions": [
@@ -590,9 +590,10 @@ const grammarRules = {
   "44b": {
     "functions": [
       "Menyatakan tujuan yang hendak dicapai",
-      "Menunjukkan batas waktu atau tingkat"
+      "Menunjukkan batas waktu atau tingkat",
+      "Memberi instruksi tegas dengan -도록 di akhir kalimat"
     ],
-    "note": "볼 수 있도록 크게 쓰세요 sah, sekalipun pelaku melihat berbeda dari penulis. 밤새도록 memakai fungsi durasi/batas, bukan tujuan."
+    "note": "볼 수 있도록 크게 쓰세요 sah, sekalipun pelaku melihat berbeda dari penulis. 밤새도록 memakai fungsi durasi/batas, bukan tujuan. Lihat apakah ada predikat sesudah -도록. Instruksi tegas yang berhenti di -도록 dibahas di 확장 ③ dan tidak memiliki B."
   },
   "45a": {
     "functions": [
@@ -625,14 +626,15 @@ const grammarRules = {
       "Menyatakan rentang berlangsungnya kegiatan",
       "Menyebut durasi dengan N 동안"
     ],
-    "note": "제가 설명하는 동안 메모하세요 sah, subjeknya berbeda. Pada pola inti pilih 설명하는 동안, tanpa menambahkan -겠-."
+    "note": "제가 설명하는 동안 메모하세요 sah, subjeknya berbeda. Pada pola inti pilih 설명하는 동안, tanpa menambahkan -겠-. 앉는 동안 menyoroti gerak duduk yang singkat. Untuk durasi setelah duduk, gunakan 앉아 있는 동안."
   },
   "47b": {
     "functions": [
       "Menyatakan keputusan pribadi",
-      "Menetapkan kesepakatan bersama"
+      "Menetapkan kesepakatan bersama",
+      "Mengusulkan kesepakatan dengan -기로 하자"
     ],
-    "note": "했어요 memuat waktu keputusan. 만나지 않기로 했어요 memutuskan untuk tidak bertemu; 만나기로 하지 않았어요 berarti keputusan untuk bertemu tidak dibuat."
+    "note": "했어요 memuat waktu keputusan. 만나지 않기로 했어요 memutuskan untuk tidak bertemu; 만나기로 하지 않았어요 berarti keputusan untuk bertemu tidak dibuat. Bandingkan 만나기로 했어요 (sudah sepakat) dengan 만나기로 하자 (mengajak membuat kesepakatan)."
   },
   "48a": {
     "functions": [
@@ -668,7 +670,7 @@ const grammarRules = {
       "-다가1 · Kejadian muncul ketika A masih berlangsung",
       "-다가2 · Menyatakan tindakan yang menimbulkan akibat tak disengaja"
     ],
-    "note": "Periksa fungsi sebelum menilai akhir kalimat. K-Center mengaitkan perintah dan ajakan dengan bacaan peralihan tindakan (-다가1). Pada contoh “ketika sedang”, B melaporkan kejadian yang muncul saat A masih berlangsung. Untuk akibat tak disengaja (-다가2), keduanya tidak boleh. Lihat catatan terakhir pada bagian 유사 문법 di entri -다가2. Untuk peralihan setelah A selesai, cek -았/었다가 di Bab 51."
+    "note": "Dalam tabel ⑥ di entri -으니까1, kolom kanan membahas akibat (-다가2). Catatan berbintang di bawah tabel membahas peralihan (-다가1). Periksa apakah B bisa dipilih pelaku atau justru terjadi tanpa diniatkan. Terjemahan “ketika” saja belum membedakan keduanya."
   },
   "50b": {
     "functions": [
@@ -792,7 +794,7 @@ const grammarRules = {
       "Mengandaikan keadaan yang berbeda dari kenyataan",
       "Meminta dengan halus melalui harapan"
     ],
-    "note": "왔으면 좋겠어요 bisa menyatakan harapan mendatang. Bentuk lampau pada syarat ini tidak selalu berarti waktu lampau."
+    "note": "왔으면 좋겠어요 bisa menyatakan harapan mendatang. Bentuk lampau pada syarat ini tidak selalu berarti waktu lampau. K-Center melarang akhiran perintah dan ajakan pada 좋겠다. Kalimat harapan tetap dapat berfungsi sebagai permintaan halus."
   },
   "59a": {
     "functions": [
