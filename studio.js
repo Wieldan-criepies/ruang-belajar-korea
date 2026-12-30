@@ -17,6 +17,7 @@ $('nav').innerHTML=['Beranda','Materi','Bandingkan','Latihan','Progres'].map((na
 }).join('');
 function theme(dark){
  document.body.classList.toggle('dark',dark);
+ document.querySelector('meta[name="theme-color"]').content=dark?'#111c2a':'#1c3555';
  $('#theme').innerHTML=icon(dark?'sun':'moon');
  $('#theme').setAttribute('aria-pressed',dark);
 }
@@ -86,7 +87,7 @@ function launch(keys){
 }
 function compare(){
  const keys=groupKeys();
- $('#bandingkan').innerHTML=`<span class="badge">Tata bahasa</span><h1>Bandingkan pola</h1>
+ $('#bandingkan').innerHTML=`<span class="badge">Tata bahasa</span><h1>Bandingkan pola</h1><button data-tools="compare">Pilih 2–3 pola sendiri</button>
  <div class="actions">${Object.keys(groups).map(g=>`<button data-group="${g}" class="${selectedGroup===g?'active':''}">${g}</button>`).join('')}</div>
  <div class="card"><div class="heading"><h2>${selectedGroup}</h2><button class="primary" data-start="group">Latihan · ${keys.length} soal ${icon('arrow')}</button></div>
  ${keys.map((k,i)=>`<a class="line" href="#pola-${k}"><b lang="ko">${esc(title(k))}</b><span>${keys[0]==='12b'?focus[i]:esc(grammarRules[k].functions.join(' · '))}</span>↗</a>`).join('')}</div>
@@ -105,8 +106,9 @@ function dashboard(){
  const s=stats(),c=chapters[state.chapter-1];
  const started=localStorage.getItem('lastChapter')||state.done.length;
  $('#dashboard').innerHTML=`<div class="hero"><div><span class="badge">한국어 &nbsp; / &nbsp; EPS-TOPIK 2024</span>
- <h1>안녕하세요!<span class="stamp" aria-hidden="true">공부</span></h1><p>${started?'Terakhir dipelajari':'Mulai dari'} · Bab ${String(c.number).padStart(2,'0')} &nbsp; ${esc(c.title)}</p>
+ <h1 lang="ko">안녕하세요!<span class="stamp" aria-hidden="true">공부</span></h1><p>${started?'Terakhir dipelajari':'Mulai dari'} · Bab ${String(c.number).padStart(2,'0')} &nbsp; ${esc(c.title)}</p>
  <a class="primary" href="#bab-${c.number}">${started?'Lanjut belajar':'Mulai belajar'} ${icon('arrow')}</a></div></div>
+ <div class="shortcuts">${[['library','사전','Kamus pola'],['favorites','저장','Favorit'],['compare','비교','Bandingkan'],['timer','모의','Simulasi']].map(([tool,ko,label])=>`<button data-tools="${tool}"><span lang="ko">${ko}</span>${label}</button>`).join('')}</div>
  ${metrics(s)}
  <div class="grid"><div class="card"><div class="heading"><h2>Belajar hari ini</h2>${icon('belajar')}</div>
  <a class="line" href="#bab-${c.number}"><i>01</i><span><b>${esc(c.title)}</b><small>${c.grammar.map(g=>esc(g.form)).join(' &nbsp; · &nbsp; ')}</small></span>→</a>
@@ -123,8 +125,8 @@ function progress(){
  $('#progres').innerHTML=`<h1>Progres belajar</h1>${metrics(s)}
  <div class="card"><div class="heading"><h2>Penguasaan pola</h2><button data-start="due" ${s.due.length?'':'disabled'}>Ulang hari ini · ${s.due.length}</button></div>
  <p>Jawab kuis pola dengan benar pada dua hari berbeda untuk menguasainya. Setelah satu jawaban benar, ulangi besok. Jawaban salah pada kuis pola mengulang hitungan. Akurasi menghitung semua jawaban, termasuk percobaan ulang.</p>
- <p>○ Belum dikuasai &nbsp; ◐ Sekali benar &nbsp; ✓ Dikuasai</p>
- <details><summary>Lihat 120 pola inti dan 6 tambahan</summary><div class="master">${ids.map(k=>`<a href="#pola-${k}">${['○','◐','✓'][s.level[k]||0]} ${k} · ${esc(title(k))}</a>`).join('')}</div></details></div>
+ <p>○ Belum dikuasai &nbsp; ↺ Perlu diulang &nbsp; ◐ Sekali benar &nbsp; ✓ Dikuasai</p>
+ <details><summary>Peta penguasaan · 120 pola inti dan 6 tambahan</summary><div class="master">${ids.map(k=>`<a data-rank="${s.level[k]??-1}" href="#pola-${k}">${s.level[k]===0?'↺':['○','◐','✓'][s.level[k]||0]} ${k} · ${esc(title(k))}</a>`).join('')}</div></details></div>
  <div class="card"><h2>Buku kesalahan</h2><p>${miss.length} jawaban salah dari ${historyData.length} percobaan. Kelompok mengikuti aspek yang diuji. Progres disimpan di browser ini.</p>
  <div class="actions">${['Semua',...cats].map((label,i)=>{const value=i?String(i-1):'all';return `<button class="${value===filterError?'active':''}" data-category="${value}">${label} · ${i?miss.filter(e=>e.category===i-1).length:miss.length}</button>`}).join('')}</div>
  ${filtered.length?`<button class="primary" data-start="errors">Ulang soal dalam kelompok ini</button>`:'<p>Belum ada kesalahan di kelompok ini.</p>'}

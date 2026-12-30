@@ -66,6 +66,7 @@ function renderBreakdown(entry, index, ruleId) {
   const choices = index % 2 ? [entry.distractor, entry.answer] : [entry.answer, entry.distractor];
   const references = [...patternSources(ruleId), ...(grammarReferences[ruleId] || [])];
   return `
+    ${patternTools(ruleId)}
     <details class="breakdown" data-id="${ruleId}">
       <summary>Pelajari pola &amp; latihan</summary>
         <div class="study-switch" role="group" aria-label="Mode belajar">

@@ -5,25 +5,31 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#1c3555">
   <title>Ruang Belajar Korea</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="seal192.png">
+  <link rel="apple-touch-icon" href="seal192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="style.css?v=9">
   <script defer src="materi.js"></script>
-  <script defer src="bedah-materi.js?v=8"></script>
+  <script defer src="bedah-materi.js?v=9"></script>
   <script defer src="aturan-materi.js?v=7"></script>
   <script defer src="contoh-aturan.js?v=7"></script>
   <script defer src="kcenter.js?v=7"></script>
-  <script defer src="fungsi.js?v=8"></script>
-  <script defer src="bedah.js?v=8"></script>
+  <script defer src="fungsi.js?v=9"></script>
+  <script defer src="bedah.js?v=9"></script>
 
   <script defer src="latihan.js"></script>
-  <script defer src="app.js?v=8"></script>
+  <script defer src="app.js?v=9"></script>
   <script defer src="ruang-latihan.js?v=3"></script>
-  <script defer src="studio.js?v=8"></script>
+  <script defer src="study-tools.js?v=9"></script>
+  <script defer src="studio.js?v=9"></script>
 </head>
 <body>
+  <a href="#main-content" class="skip" onclick="document.querySelector('main').focus();return false">Lewati navigasi</a>
   <header><div class="bar"><a class="brand" href="#awal"><span>한</span>Ruang Belajar Korea</a><nav aria-label="Menu utama"></nav><button id="theme" aria-label="Mode gelap"></button></div></header>
-  <main>
+  <main id="main-content" tabindex="-1">
     <section id="awal"><div id="dashboard"></div></section>
-    <section id="belajar" class="workspace"><div class="section-head"><div><p class="eyebrow">학습실 &nbsp; / &nbsp; MATERI</p><h2>Pilih babmu</h2><p>Pilih bab, lalu buka pola untuk belajar atau berlatih.</p><a href="#pola-tambahan">Lihat pola tambahan dari latihan</a></div><label class="search"><span>Cari bab atau pola</span><input id="search" type="search" placeholder="Contoh: 은/는, makanan..."></label></div>
+    <section id="belajar" class="workspace"><div class="section-head"><div><p class="eyebrow">학습실 &nbsp; / &nbsp; MATERI</p><h2>Pilih babmu</h2><p>Pilih bab, lalu buka pola untuk belajar atau berlatih.</p><button data-tools="library">Kamus pola</button> <a href="#pola-tambahan">Lihat pola tambahan dari latihan</a></div><label class="search"><span>Cari bab atau pola</span><input id="search" autocomplete="off" type="search" placeholder="Contoh: 은/는, makanan…"></label></div>
       <div class="layout"><aside><div class="filters"><button class="filter active" data-filter="all">Semua bab</button><button class="filter" data-filter="1">Jilid 1</button><button class="filter" data-filter="2">Jilid 2</button></div><div id="chapters" class="chapter-list" aria-label="Daftar bab"></div></aside><article id="lesson" class="lesson" aria-live="polite"></article></div>
     </section>
     <section id="pola-tambahan" class="workspace">
@@ -33,8 +39,9 @@
     <section id="bandingkan"></section>
     <section id="progres"></section>
     <section id="latihan" class="workspace"><div class="section-head"><div><h2>Latihan analisis soal</h2><p>Pilih jawaban yang paling sesuai dengan instruksi dan konteks. Sebagian pengecoh gramatikal tetapi menyampaikan hubungan atau maksud yang berbeda. Setelah menjawab, baca pembahasan setiap pilihan.</p></div></div>
-      <div id="sessions" class="actions"></div><div id="practice" class="lesson"></div>
+      <button data-tools="timer">Simulasi · 10 menit</button><div id="sessions" class="actions"></div><div id="practice" class="lesson"></div>
     </section>
     <section class="note" id="sources"><details><summary>Sumber dan cakupan modul</summary><p>Aturan per fungsi mengutamakan <a href="https://klp.korean.go.kr/kcenter/search/dgrammar.do" target="_blank" rel="noopener">K-Center · 국립국어원 ↗</a>. Entri terkait hanya menjelaskan sebagian bentuk. Contoh latihan dan terjemahan disusun sendiri. Urutan bab mengikuti buku EPS-TOPIK edisi revisi 2024. Contoh dan latihan di situs ini disusun untuk belajar. Gunakan buku, audio, dan contoh soal HRD Korea untuk melengkapi persiapan membaca dan menyimak.</p><p><a href="https://epstopik.hrdkorea.or.kr/epstopik/book/std/standardBookList.do?lang=en" target="_blank" rel="noopener">Buku dan audio resmi HRD Korea ↗</a><br><a href="https://epstopik.hrdkorea.or.kr/epstopik/book/pub/publicWorkBookList.do?lang=ko" target="_blank" rel="noopener">Contoh soal membaca dan menyimak beserta kunci ↗</a></p></details></section>
   </main><footer>Ruang Belajar Korea · Dibuat untuk menemani perjalanan belajarmu</footer>
+<dialog id="tools" aria-labelledby="toolTitle"><div class="tool-head"><h2 id="toolTitle"></h2><button data-close aria-label="Tutup">×</button></div><article></article></dialog>
 </body></html>
