@@ -17,7 +17,7 @@ $('nav').innerHTML=['Beranda','Materi','Bandingkan','Latihan','Progres'].map((na
 }).join('');
 function theme(dark){
  document.body.classList.toggle('dark',dark);
- document.querySelector('meta[name="theme-color"]').content=dark?'#111c2a':'#1c3555';
+ document.querySelector('meta[name="theme-color"]').content=dark?'#142224':'#faf8f1';
  $('#theme').innerHTML=icon(dark?'sun':'moon');
  $('#theme').setAttribute('aria-pressed',dark);
 }
@@ -105,18 +105,25 @@ const metrics=s=>`<div class="metrics">${[
 function dashboard(){
  const s=stats(),c=chapters[state.chapter-1];
  const started=localStorage.getItem('lastChapter')||state.done.length;
- $('#dashboard').innerHTML=`<div class="hero"><div><span class="badge">한국어 &nbsp; / &nbsp; EPS-TOPIK 2024</span>
- <h1 lang="ko">안녕하세요!<span class="stamp" aria-hidden="true">공부</span></h1><p>${started?'Terakhir dipelajari':'Mulai dari'} · Bab ${String(c.number).padStart(2,'0')} &nbsp; ${esc(c.title)}</p>
- <a class="primary" href="#bab-${c.number}">${started?'Lanjut belajar':'Mulai belajar'} ${icon('arrow')}</a></div></div>
- <div class="shortcuts">${[['library','사전','Kamus pola'],['favorites','저장','Favorit'],['compare','비교','Bandingkan'],['timer','모의','Simulasi']].map(([tool,ko,label])=>`<button data-tools="${tool}"><span lang="ko">${ko}</span>${label}</button>`).join('')}</div>
+ const num=String(c.number).padStart(2,'0');
+ $('#dashboard').innerHTML=`<div class="spread">
+ <div class="cover${chapterKo[c.number-1].length>5||c.title.length>18?' long-title':''}">
+  <div class="coverArt" aria-hidden="true"></div>
+  <div class="edition">EPS-TOPIK <span>Jilid ${c.number<=30?1:2}</span> Bab ${num}</div>
+  <h1 lang="ko">${chapterKo[c.number-1]}</h1>
+  <p>${esc(c.title)}</p>
+  <a class="primary" href="#bab-${c.number}">${started?'Lanjut belajar':'Mulai belajar'} ${icon('arrow')}</a>
+ </div>
+ <div class="shortcuts"><h2>Meja belajar</h2>${[['library','사전','Kamus pola'],['favorites','저장','Favorit'],['compare','비교','Bandingkan'],['timer','모의','Simulasi']].map(([tool,ko,label])=>`<button data-tools="${tool}"><span lang="ko">${ko}</span>${label}<span aria-hidden="true">↗</span></button>`).join('')}</div>
+ </div>
  ${metrics(s)}
- <div class="grid"><div class="card"><div class="heading"><h2>Belajar hari ini</h2>${icon('belajar')}</div>
- <a class="line" href="#bab-${c.number}"><i>01</i><span><b>${esc(c.title)}</b><small>${c.grammar.map(g=>esc(g.form)).join(' &nbsp; · &nbsp; ')}</small></span>→</a>
- <a class="line" href="#bandingkan"><i>02</i><span><b>Bedakan sebab dan akibat</b><small>8 pola yang mudah tertukar</small></span>→</a>
- <a class="line" href="#latihan"><i>03</i><span><b>Latihan analisis soal</b><small>26 soal dengan pembahasan</small></span>→</a></div>
- <div class="card"><div class="heading"><h2>Perlu diulang</h2>${icon('clock')}</div>
+ <div class="grid"><div class="card"><div class="heading"><h2>Isi bab ${num}</h2><a href="#belajar">Semua bab →</a></div>
+ ${c.grammar.map((g,i)=>`<a class="line" href="#pola-${c.number}${i?'b':'a'}"><i>0${i+1}</i><span><b lang="ko">${esc(g.form)}</b><small>${esc(g.meaning)}</small></span>→</a>`).join('')}
+ <a class="line" href="#info-${c.number}"><i>03</i><span><b lang="ko">문화와 정보</b><small>${esc(c.cultureTitle)}</small></span>→</a>
+ </div>
+ <div class="card"><div class="heading"><h2>Ulangi hari ini</h2></div>
  ${s.due.length?`<p>${s.due.length} soal menunggu. ${s.due.slice(0,3).map(nameOf).map(esc).join(' · ')}</p><button class="primary" data-start="due">Ulang sekarang →</button>`:'<p>Belum ada soal yang jatuh tempo. Jawaban yang keliru akan muncul di sini.</p>'}
- ${s.ranking.length?`<h4>Paling sering keliru</h4>${s.ranking.slice(0,3).map(k=>`<div>${esc(k==='food'?'Kosakata kantin':title(k))} · ${s.count[k]} kali</div>`).join('')}`:'<blockquote lang="ko">오늘의 작은 연습이 내일의 실력으로.<small lang="id">Latihan kecil hari ini membangun kemampuan esok hari.</small></blockquote>'}
+ ${s.ranking.length?`<h4>Paling sering keliru</h4>${s.ranking.slice(0,3).map(k=>`<div>${esc(k==='food'?'Kosakata kantin':title(k))} · ${s.count[k]} kali</div>`).join('')}`:'<a class="line" href="#bandingkan">Bedakan sebab dan akibat →</a><a class="line" href="#latihan">Latihan analisis soal →</a>'}
  <a href="#progres">Buku kesalahan ↗</a></div></div>`;
 }
 let filterError='all';
@@ -157,7 +164,7 @@ function go(hash){
 }
 function route(){
  const hash=location.hash.slice(1),id=hash.startsWith('pola-')&&ids.includes(hash.slice(5))?hash.slice(5):null;
- const chapter=id&&!id.startsWith('x')?parseInt(id):/^bab-\d+$/.test(hash)?Number(hash.slice(4)):0;
+ const chapter=id&&!id.startsWith('x')?parseInt(id):/^(bab|info)-\d+$/.test(hash)?Number(hash.split("-")[1]):0;
  const tab=id?.startsWith('x')?'pola-tambahan':chapter?'belajar':['belajar','bandingkan','latihan','progres','pola-tambahan'].includes(hash)?hash:'awal';
  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==tab&&!(el.id==='sources'&&tab==='awal'));
  document.querySelectorAll('nav a').forEach(el=>el.classList.toggle('active',el.hash==='#'+(tab==='pola-tambahan'?'belajar':tab)));
@@ -177,7 +184,8 @@ function route(){
  const detail=id&&document.querySelector('.breakdown[data-id="'+id+'"]');
  if(detail)detail.open=true;
  window.scrollTo(0,0);
- if(detail)detail.closest('.pattern').scrollIntoView();
+ if(hash.startsWith('info-')&&chapter)document.getElementById('jongbo').scrollIntoView();
+ else if(detail)detail.closest('.pattern').scrollIntoView();
  else if(chapter)lesson.scrollIntoView();
 }
 document.addEventListener('click',event=>{

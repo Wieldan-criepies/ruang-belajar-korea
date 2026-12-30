@@ -1,9 +1,9 @@
 const prefix='ruang-korea-v';
-const version=prefix+'9';
+const version=prefix+'10';
 const root=new URL('./',self.location.href);
-const files=['index.html','style.css?v=9','materi.js','bedah-materi.js?v=9','aturan-materi.js?v=7',
- 'contoh-aturan.js?v=7','kcenter.js?v=7','fungsi.js?v=9','bedah.js?v=9','latihan.js',
- 'app.js?v=9','ruang-latihan.js?v=3','study-tools.js?v=9','studio.js?v=9','seoul.png',
+const files=['index.html','style.css?v=10','book.css?v=10','materi.js','bedah-materi.js?v=10','aturan-materi.js?v=7',
+ 'contoh-aturan.js?v=7','kcenter.js?v=7','fungsi.js?v=10','bedah.js?v=10','latihan.js',
+ 'app.js?v=10','ruang-latihan.js?v=3','study-tools.js?v=10','studio.js?v=10','seoul.png',
  'app.webmanifest','seal192.png','seal512.png'];
 const urls=files.map(path=>new URL(path,root).href);
 self.addEventListener('install',event=>event.waitUntil(

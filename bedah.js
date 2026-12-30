@@ -68,7 +68,8 @@ function renderBreakdown(entry, index, ruleId) {
   return `
     ${patternTools(ruleId)}
     <details class="breakdown" data-id="${ruleId}">
-      <summary>Pelajari pola &amp; latihan</summary>
+      <summary>Bedah pola dan latihan</summary>
+        <div class="reader-nav"><button data-read="core">Inti</button><button data-read="rules">Aturan</button><button data-read="contrast">Perbandingan</button><button data-read="quiz">Soal</button></div>
         <div class="study-switch" role="group" aria-label="Mode belajar">
           <button data-study="focus" aria-pressed="${!fullStudy}">Fokus ujian</button>
           <button data-study="all" aria-pressed="${fullStudy}">Materi lengkap</button>
@@ -176,3 +177,16 @@ function optionalStudy(id){
  const [,,,,,,ko,translation]=readings[id][index];
  return `<details class="study-fold enrichment"><summary>Pengayaan · ${title}</summary><p lang="ko">${escapeText(ko)}</p><p>${escapeText(translation)}</p><p>${note}</p></details>`;
 }
+
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-read]');
+ if(!btn)return;
+ const box=btn.closest('.breakdown');
+ const dest=btn.dataset.read;
+ if(dest==='rules')box.querySelector('[data-study="all"]').click();
+ if(dest==='contrast'||dest==='core')box.querySelector('[data-study="focus"]').click();
+ const el=box.querySelector({core:'.study-core',rules:'.study-full',contrast:'.study-trap',quiz:'.pattern-check'}[dest]);
+ el.tabIndex=-1;
+ el.focus({preventScroll:true});
+ el.scrollIntoView({block:'start'});
+});
