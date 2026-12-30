@@ -104,8 +104,8 @@ const metrics=s=>`<div class="metrics">${[
 function dashboard(){
  const s=stats(),c=chapters[state.chapter-1];
  const started=localStorage.getItem('lastChapter')||state.done.length;
- $('#dashboard').innerHTML=`<div class="hero"><div><span class="badge">EPS-TOPIK &nbsp; · &nbsp; EDISI 2024</span>
- <h1>안녕하세요!</h1><p>${started?'Terakhir dipelajari':'Mulai dari'} · Bab ${String(c.number).padStart(2,'0')} &nbsp; ${esc(c.title)}</p>
+ $('#dashboard').innerHTML=`<div class="hero"><div><span class="badge">한국어 &nbsp; / &nbsp; EPS-TOPIK 2024</span>
+ <h1>안녕하세요!<span class="stamp" aria-hidden="true">공부</span></h1><p>${started?'Terakhir dipelajari':'Mulai dari'} · Bab ${String(c.number).padStart(2,'0')} &nbsp; ${esc(c.title)}</p>
  <a class="primary" href="#bab-${c.number}">${started?'Lanjut belajar':'Mulai belajar'} ${icon('arrow')}</a></div></div>
  ${metrics(s)}
  <div class="grid"><div class="card"><div class="heading"><h2>Belajar hari ini</h2>${icon('belajar')}</div>

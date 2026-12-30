@@ -254,7 +254,7 @@ function moodRows(id,i,v){
  });
 }
 function transitionNote(){
- return `<details class="source-note" open><summary>Membaca tabel ⑥ K-Center</summary>
+ return `<details class="source-note"><summary>Membaca tabel ⑥ K-Center</summary>
  <p><b>Kolom kanan · -다가2</b> membahas sebab dan akibat. Perintah dan ajakan dilarang. Dua kolom lainnya ialah -으니까1 dan -어서1.</p>
  <p><b>Catatan pertama bertanda * di bawah tabel</b>, sebelum ⑦, menyebut <span lang="ko">청유문과 명령문이 올 수 있는</span> (dapat diikuti ajakan dan perintah) dan berakhir dengan <span lang="ko">초급의 ‘-다가1’에 해당한다</span> (termasuk -다가1 tingkat dasar). Contohnya menyuruh orang beralih dari bermain ke pergi.</p>
  <p><b>Saat mengerjakan soal</b>, bedakan tindakan pilihan, kejadian yang menyertai A, dan akibat yang tidak diinginkan. Kata “ketika” saja belum menentukan jawabannya.</p>
@@ -262,8 +262,12 @@ function transitionNote(){
 }
 
 
+function readingSource(refs){
+ return refs==='-'?'Lihat rujukan pendukung di bawah. Belum ada entri K-Center langsung yang terverifikasi untuk penggunaan ini.':
+ (refs.startsWith('~')?'K-Center · bentuk terkait, cakupan terbatas':'K-Center · rujukan fungsi')+' '+refs.replace('~','').split(',').map(n=>`<a target="_blank" rel="noopener" href="https://klp.korean.go.kr/kcenter/search/dgrammar/view.do?mode=view&amp;id=${n}">${escapeText(headwords[n])} ↗</a>`).join(' · ');
+}
 function renderFunctions(id){
- return '<div class="function-list">'+(id==='50a'?transitionNote():'')+readings[id].map((v,i)=>{
+ return '<div class="function-list">'+readings[id].map((v,i)=>{
  const [refs,pos,subject,time,,name,ko,meaning,examples]=v;
  const [a,b]=temporal[time];
  const guide=moodGuide(id,i,v);
@@ -271,14 +275,12 @@ function renderFunctions(id){
  const [order,invite]=verdicts.map(row=>row[1]);
  const practice=examples && !supportedPairs[id+':'+i] && !isEmbedded(id,time)
   ? '<details class="practice-note"><summary>Bandingkan dua contoh latihan</summary><p>Ini latihan membaca bentuk akhir. Jika bukti belum terkonfirmasi, jangan hafalkan contoh sebagai aturan K-Center.</p>'+examples.map((x,n)=>'<p>'+(n?'Ajakan':'Perintah')+' · <span lang="ko">'+escapeText(x)+'.</span></p>').join('')+'</details>' : '';
- const sources=refs==='-'?'Rujukan pendukung di akhir kartu. Belum ada entri K-Center langsung yang terverifikasi untuk penggunaan ini.':
- (refs.startsWith('~')?'K-Center · bentuk terkait, cakupan terbatas':'K-Center · rujukan fungsi')+' '+refs.replace('~','').split(',').map(n=>`<a target="_blank" rel="noopener" href="https://klp.korean.go.kr/kcenter/search/dgrammar/view.do?mode=view&amp;id=${n}">${escapeText(headwords[n])} ↗</a>`).join(' · ');
  const fields=[['Jenis kata',wordClasses[pos]],['Subjek',actors[subject]],['Klausa 1 atau bentuk awal',a],['Klausa 2 atau predikat akhir',b],['Perintah',order],['Ajakan',invite]];
  return `<details class="reading" ${i===0?'open':''}><summary>${i+1}. ${escapeText(name)}</summary>
  <p class="reading-example" lang="ko">${escapeText(ko)}<small lang="id">${escapeText(meaning)}</small></p>
  ${guide?'<p class="grammar-references">'+escapeText(guide)+'</p>':''}
  <dl>${fields.map(([k,x],j)=>`<dt>${k}</dt><dd>${j<4?'':'<strong class="evidence-label">'+escapeText(verdicts[j-4][0])+'</strong>'}${escapeText(x)}</dd>`).join('')}</dl>
- ${practice}<p class="grammar-references">${sources}</p></details>`
+ ${practice}</details>`
  }).join('')+'</div>';
 }
 Object.assign(actors,{

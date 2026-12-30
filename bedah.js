@@ -32,16 +32,17 @@ function renderRuleTable(rule, example, id, entry) {
     ['Perintah atau ajakan', example.ending]
   ];
   return `
-    <h4>${readings[id].length} pembahasan fungsi dan konteks</h4>
-    <p class="reading-tip">Buka tiap penggunaan untuk memeriksa aturan dan contohnya. A berarti bagian awal, B berarti bagian berikutnya. Kalimat sederhana bisa hanya memiliki satu predikat. Periksa perintah dan ajakan secara terpisah. “Belum terkonfirmasi” berarti bukti untuk fungsi itu belum cukup. Jangan mencoret pilihan hanya karena sumber tidak menyebutnya. Contoh latihan dan terjemahan disusun untuk belajar.</p>
-    ${renderFunctions(id)}
+    <h4>Fungsi dan batasan · ${readings[id].length} pembahasan</h4>
+      <p class="reading-tip">A adalah bagian awal, B bagian berikutnya. “Belum terkonfirmasi” berarti bukti belum cukup untuk menentukan boleh atau dilarang.</p>
+      ${renderFunctions(id)}
+      <details class="study-fold"><summary>Bedah satu contoh kalimat</summary>
     <div class="grammar-example">
-      <h4>Bedah satu contoh</h4>
+
       <p lang="ko">${escapeText(example.korean)}</p>
       <p>${escapeText(example.translation)}</p>
     </div>
     ${ruleRows(rows,id,entry)}
-    <p><b>Periksa di soal</b> · ${escapeText(rule.note)}</p>`;
+    </details><details class="study-fold"><summary>Catatan tambahan</summary><p>${escapeText(rule.note)}</p></details>`;
 }
 
 function renderDaero() {
@@ -66,15 +67,31 @@ function renderBreakdown(entry, index, ruleId) {
   const references = [...patternSources(ruleId), ...(grammarReferences[ruleId] || [])];
   return `
     <details class="breakdown" data-id="${ruleId}">
-      <summary>Bedah struktur, batasan, dan soal</summary>
-      ${renderRuleTable(grammarRules[ruleId], grammarExamples[ruleId], ruleId, entry)}
-      ${ruleId === '55a' ? renderDaero() : ''}
-      <dl>
-        <dt>Struktur dan aturan bentuk</dt><dd>${escapeText(entry.structure)}</dd>
-        <dt>Batasan dan petunjuk konteks</dt><dd>${escapeText(entry.context)}</dd>
-        <dt>Bandingkan pola dan cara memilihnya</dt><dd>${escapeText(entry.contrast)}</dd>
-      </dl>
-      ${references.length ? `<p class="grammar-references"><b>Rujukan pendukung</b> · Contoh dan kuis disusun untuk latihan.<br>${references.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${escapeText(label)}</a>`).join('<br>')}</p>` : ''}
+      <summary>Pelajari pola &amp; latihan</summary>
+        <div class="study-switch" role="group" aria-label="Mode belajar">
+          <button data-study="focus" aria-pressed="${!fullStudy}">Fokus ujian</button>
+          <button data-study="all" aria-pressed="${fullStudy}">Materi lengkap</button>
+        </div>
+        <details class="study-core study-fold" ${fullStudy?'':'open'}><summary ${fullStudy?'':'hidden'}>Inti dan jebakan soal</summary>
+          <h4><span lang="ko">핵심</span> Wajib dikuasai</h4>
+          <p>${escapeText(entry.structure)}</p>
+          <p>${escapeText(entry.context)}</p>
+          <div class="study-trap"><h4><span lang="ko">주의</span> Waspada jebakan</h4>
+          <p>${escapeText(entry.contrast)}</p></div>
+          ${ruleId==='50a'?'<p class="study-tip">Jika B adalah akibat buruk yang tidak diniatkan, gugurkan perintah dan ajakan. Bila A terus berlangsung saat B terjadi, periksa konteks. Terjemahan “ketika” saja belum cukup.</p>':''}
+        </details>
+        <button class="study-more" data-study="all" ${fullStudy?'hidden':''}>Lihat aturan dan contoh per fungsi <span>↗</span></button>
+        <div class="study-full" ${fullStudy?'':'hidden'}>
+          ${renderRuleTable(grammarRules[ruleId], grammarExamples[ruleId], ruleId, entry)}
+          ${ruleId === '55a' ? '<details class="study-fold"><summary>Bandingkan makna 대로</summary>'+renderDaero()+'</details>' : ''}
+        </div>
+        ${optionalStudy(ruleId)}
+        ${ruleId==='50a'?'<details class="study-fold enrichment"><summary>Pengayaan · Perintah dan ajakan pada -다가¹</summary><p>Pelaku memilih beralih kegiatan. 여기에서 놀다가 가라 berarti bermainlah di sini dulu lalu pergilah. Untuk ajakan, bandingkan 조금 더 놀다가 집에 가자 (mari bermain sebentar lagi lalu pulang).</p>'+transitionNote()+'</details>':''}
+        <details class="study-fold bibliography"><summary>Sumber dan cakupan</summary>
+        <p>Urutan bab mengikuti EPS-TOPIK 2024. Rujukan K-Center di bawah dipisahkan menurut fungsi. Contoh latihan dan terjemahan disusun untuk belajar.</p>
+        ${readings[ruleId].map((v,i)=>'<p><b>'+escapeText(v[5])+'</b><br>'+readingSource(v[0])+'</p>').join('')}
+        ${references.length ? `<p class="grammar-references"><b>Rujukan pendukung</b><br>${references.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${escapeText(label)} ↗</a>`).join('<br>')}</p>` : ''}
+        </details>
       <div class="pattern-check">
         <h4>Uji pilihanmu</h4>
         <p>${escapeText(entry.prompt)}</p>
@@ -126,3 +143,35 @@ document.querySelector('main').addEventListener('click', event => {
   reason.hidden = false;
   reset.hidden = false;
 });
+
+let fullStudy=localStorage.getItem('korea-study-mode')==='all';
+document.querySelector('main').addEventListener('click',event=>{
+ const button=event.target.closest('[data-study]');
+ if(!button)return;
+ const current=button.closest('.breakdown');
+ fullStudy=button.dataset.study==='all';
+ localStorage.setItem('korea-study-mode',button.dataset.study);
+ document.querySelectorAll('.breakdown').forEach(box=>{
+  box.querySelectorAll('.study-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.study===button.dataset.study)));
+  box.querySelector('.study-full').hidden=!fullStudy;
+  box.querySelector('.study-core').open=!fullStudy;
+  box.querySelector('.study-core summary').hidden=!fullStudy;
+  box.querySelector('.study-more').hidden=fullStudy;
+ });
+ const target=current.querySelector(button.classList.contains('study-more')?'.study-full':'.study-switch');
+ target.scrollIntoView({block:'start'});
+ if(button.hidden)current.querySelector('.reading summary').focus({preventScroll:true});
+});
+
+function optionalStudy(id){
+ const extras={
+  '44b':[2,'-도록 sebagai instruksi tegas','K-Center membahasnya di 확장 ③. Instruksi ini tidak memerlukan klausa kedua.'],
+  '49b':[2,'-느라고 untuk menyatakan tujuan','Pada perluasan 확장 ②, coba ganti 출근하느라 dengan 출근하기 위해. Bangun pagi adalah persiapan untuk berangkat.'],
+  '55a':[3,'-는 대로 untuk kegiatan berulang','K-Center memperluas arti “begitu” menjadi “setiap ada kesempatan”. Perhatikan apakah pemicunya dapat terjadi berulang kali.'],
+  '58b':[2,'Permintaan halus melalui harapan','K-Center membahas fungsi ini di 확장 ①. Maksudnya meminta, tetapi bentuk akhir tetap berupa harapan.']
+ };
+ if(!extras[id])return '';
+ const [index,title,note]=extras[id];
+ const [,,,,,,ko,translation]=readings[id][index];
+ return `<details class="study-fold enrichment"><summary>Pengayaan · ${title}</summary><p lang="ko">${escapeText(ko)}</p><p>${escapeText(translation)}</p><p>${note}</p></details>`;
+}

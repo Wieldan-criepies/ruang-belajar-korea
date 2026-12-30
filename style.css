@@ -116,3 +116,67 @@ dt{font-weight:800;margin:16px 0 4px}dd{margin:0;color:var(--muted)}
 .source-note summary,.practice-note summary{cursor:pointer;font-weight:700;padding:12px 0}
 .source-note p,.practice-note p{margin:0 0 12px}
 .reading dd .evidence-label{display:block;font-size:.9rem;margin-bottom:3px;color:var(--ink)}
+/* Hanji paper, cobalt ink and a vermilion seal */
+body{--bg:#f7f5ef;--card:#fffefa;--ink:#192e49;--muted:#506078;--line:#dce0e4;--soft:#edf2f8;--accent:#244f82;--red:#a83832;--gold:#88571a;--peach:#fff2d9;--rose:#fcefeb;--seal:#ac3832;--paper:#f8f6ef;line-height:1.7}
+body.dark{--bg:#111c2a;--card:#19293e;--ink:#f8f5eb;--muted:#c1ccdb;--line:#364962;--soft:#233a54;--accent:#abceff;--seal:#ffa69b;--paper:#1d3045}
+header{border-top:3px solid transparent;border-image:linear-gradient(90deg,#234676 0 38%,#28766a 38% 58%,#d5a647 58% 73%,#b44136 73% 92%,#252d39 92%) 1 0 0}
+.brand span,.stamp{background:#ae3831;color:#fff9ec;border:3px double #fff0dd;border-radius:6px;font-family:Batang,serif;transform:rotate(-4deg)}
+.brand span{font-weight:900}
+.primary,.marked,button.primary:hover:not(:disabled){background:#213e65;color:#fff}
+.hero{border-radius:16px;box-shadow:inset 0 0 0 1px #27374b12}
+.hero h1,.hero .badge,.hero p{color:#172f50}
+.hero h1{font-family:Batang,"Malgun Gothic",serif;font-weight:800}
+.stamp{display:inline-block;vertical-align:middle;writing-mode:vertical-rl;font:700 14px/1.35 "Malgun Gothic",sans-serif;letter-spacing:.08em;padding:3px 1px;margin:0 0 6px 12px}
+.card,.metrics a,.lesson,aside,.note,.pattern{border-radius:14px}
+.lesson>.badge,.eyebrow{color:var(--seal)}
+.chapter-jump,.study-switch{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.chapter-jump a,.chapter-jump button{display:flex;align-items:center;background:var(--soft);border:0;border-radius:8px;color:var(--accent);font-size:.92rem;font-weight:700;padding:9px 13px;text-decoration:none;min-height:44px}
+.chapter-jump :is(button,a):hover{outline:1px solid var(--accent)}
+.pattern>strong,.pattern>h3{color:var(--accent);font-size:1.65rem}
+.pattern>p{margin:4px 0 14px}
+.pattern>.example{background:var(--paper);border-inline-start:3px solid var(--gold);border-radius:3px 10px 10px 3px}
+.pattern>.example small{font-size:.96rem;color:var(--muted);font-weight:500;margin-top:6px}
+.breakdown>summary,.study-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.breakdown>summary::-webkit-details-marker,.study-fold>summary::-webkit-details-marker{display:none}
+.breakdown>summary:after,.study-fold>summary:after{content:'+';font-size:1.25rem;line-height:1}
+.breakdown[open]>summary:after,.study-fold[open]>summary:after{content:'−'}
+.breakdown>summary{border-top:1px solid var(--line);padding-bottom:4px}
+.study-switch{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:var(--soft);border-radius:12px;gap:3px}
+.study-switch button{background:transparent;border:0;font-size:.94rem;padding:8px 4px;border-radius:9px;color:var(--muted)}
+.study-switch button[aria-pressed=true]{background:var(--card);color:var(--accent);box-shadow:0 1px 5px #102b4f20}
+.study-core h4,.study-full h4{margin:14px 0 8px;font-size:1.07rem}
+.study-core h4 span{display:inline-block;color:var(--accent);font-size:.85rem;padding:2px 7px;margin-right:5px;background:var(--soft);border-radius:5px}
+.study-core p,.study-fold p{margin:8px 0 14px}
+.study-trap{background:var(--rose);padding:14px 16px;border-radius:10px;margin:16px 0}
+.study-trap h4,.study-trap h4 span{margin-top:0;color:var(--seal);background:transparent;padding:0}
+.study-trap p{margin-bottom:0}
+.study-more{color:var(--accent);border:0;padding:0;text-align:left;margin-bottom:12px}
+.study-fold{border-top:1px solid var(--line)}
+.study-fold>summary{font-size:.96rem;color:var(--ink)}
+.enrichment>summary{color:var(--accent)}
+.bibliography>summary,.bibliography p,.reading-tip{color:var(--muted)}
+.bibliography p{font-size:.92rem}
+.pattern-check{margin-bottom:0}
+.pattern-check h4{margin:0}
+.pattern-check h4:before{content:'연습';font-size:.85rem;margin-right:9px;color:var(--accent)}
+.reading .reading-example{background:var(--paper)}
+.reading .grammar-references{font-size:.93rem}
+.reading .reading-example small{color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:700px){
+ html{scroll-padding-bottom:90px}
+ .lesson{padding:15px}
+ .lesson .pattern{padding:18px 0;margin:12px 0;border:0;border-top:1px solid var(--line);border-radius:0}
+ .chapter-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chapter-jump a,.chapter-jump button{font-size:.87rem;justify-content:center;text-align:center;padding:7px}
+ .study-switch button{font-size:.86rem}
+ .reading,.source-note,.practice-note{padding:0 11px}
+ .stamp{font-size:11px;margin-left:8px}
+ .study-trap{padding:13px}
+ .lesson h2{line-height:1.35}
+ .study-core,.study-full{line-height:1.75}
+ .reading dd{padding-bottom:14px}
+ .reading dt{color:var(--accent)}
+}
+.bibliography a{display:inline-block;padding:5px 0}
+.study-core{border-top:0}

@@ -48,7 +48,7 @@ for (const [id, senses] of Object.entries(readings)) {
   }
 }
 assert.deepEqual(Array.from(readings['50a'], v => v[4]), ['transition','dagaDuring','dagaCause']);
-assert.match(renderFunctions('50a'), /id=754/);
+assert.match(runInNewContext(code + '\ntransitionNote()'), /id=754/);
 assert.equal(readings['40a'][0][2], 'replaceAction');
 assert.equal(readings['49b'][2][4], 'busyGoal');
 for (const key of [...Object.keys(moodEvidence), ...Object.keys(supportedPairs), ...Object.keys(attested)]) {
