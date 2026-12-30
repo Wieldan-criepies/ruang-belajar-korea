@@ -2416,6 +2416,17 @@ const readings = {
       ]
     ],
     [
+      "165",
+      "V",
+      "same",
+      "dagaDuring",
+      "dagaDuring",
+      "-다가1 · Kejadian muncul ketika A masih berlangsung",
+      "잠을 자다가 무서운 꿈을 꿨어요.",
+      "Ketika sedang tidur, saya bermimpi buruk.",
+      null
+    ],
+    [
       "105",
       "V",
       "same",

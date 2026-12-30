@@ -664,9 +664,10 @@ const grammarRules = {
   "50a": {
     "functions": [
       "-다가1 · Menghentikan A atau beralih ke tindakan B",
+      "-다가1 · Kejadian muncul ketika A masih berlangsung",
       "-다가2 · Menyatakan tindakan yang menimbulkan akibat tak disengaja"
     ],
-    "note": "Periksa fungsi sebelum menilai akhir kalimat. K-Center membolehkan perintah dan ajakan untuk peralihan tindakan (-다가1). Untuk akibat tak disengaja (-다가2), keduanya tidak boleh. Lihat catatan terakhir pada bagian 유사 문법 di entri -다가2. Untuk peralihan setelah A selesai, cek -았/었다가 di Bab 51."
+    "note": "Periksa fungsi sebelum menilai akhir kalimat. K-Center mengaitkan perintah dan ajakan dengan bacaan peralihan tindakan (-다가1). Pada contoh “ketika sedang”, B melaporkan kejadian yang muncul saat A masih berlangsung. Untuk akibat tak disengaja (-다가2), keduanya tidak boleh. Lihat catatan terakhir pada bagian 유사 문법 di entri -다가2. Untuk peralihan setelah A selesai, cek -았/었다가 di Bab 51."
   },
   "50b": {
     "functions": [

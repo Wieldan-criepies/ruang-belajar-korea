@@ -88,6 +88,7 @@ const temporal={
  observedPast:['-더니 mengingat keadaan yang diamati sebelumnya. Untuk pengalaman sendiri periksa -았/었더니.','B menyampaikan perkembangan atau hasil yang teramati, biasanya kini atau lampau.']
 };
 const moods={
+ dagaDuring:['K-Center mencontohkan B sebagai kejadian yang muncul saat A berlangsung. Contoh perintah yang dibahas K-Center memakai bacaan peralihan tindakan.', 'Untuk bacaan ini, gunakan contoh laporan saat berlatih. Ajakan yang mengarahkan peralihan ke tindakan B dibahas pada penggunaan peralihan.'],
  dagaCause:['Tidak. Klausa B menyatakan akibat tak disengaja. Untuk memberi peringatan, katakan 그렇게 뛰다가 넘어지겠어요. Untuk melarang langsung, katakan 그렇게 뛰지 마세요.','Tidak. Klausa B menyatakan akibat yang terjadi atau diperkirakan. Ajakan langsung memakai bentuk lain, misalnya 천천히 걸읍시다.'],
  report:['Bukan bentuk perintah. Contoh menyampaikan informasi atau pertanyaan.','Tidak sebagai ajakan langsung dalam fungsi ini.'],
  ban:['Tidak dalam fungsi ini. Untuk menyuruh langsung, buat kalimat tersendiri seperti 지금 출발하세요.','Tidak dalam fungsi ini. Ajakan terpisah bisa berbentuk 같이 출발합시다.'],
@@ -126,6 +127,7 @@ Object.assign(temporal,{
  conditional:['Syarat dasar atau lampau -았/었거든.','Lazim mengarahkan tindakan selanjutnya melalui perintah atau ajakan.'],
  according:['V-는 untuk acuan berlangsung, V-(으)ㄴ untuk yang selesai, A-(으)ㄴ untuk sifat. Hindari negasi, -았/었- dan -겠- langsung sebelum pola.','B dapat lampau, kini atau mendatang karena acuannya tidak harus berupa pemicu waktu.'],
  tentative:['Tanpa -았/었- dan -겠-.','Niat belum pasti untuk tindakan mendatang.'],
+ dagaDuring:['V-다가 menunjukkan A masih berlangsung ketika B terjadi. Jangan tambahkan -겠- sebelum -다가.','B menyatakan kejadian yang muncul selama A. Pada 꿨어요, penanda lampau ada di B.'],
  risk:['V-다가 dapat menyatakan tindakan yang sedang berlangsung. K-Center juga menerima -았/었다가 pada fungsi sebab. Jangan gunakan -겠- langsung sebelum -다가.','B melaporkan akibat atau memperkirakan akibat, misalnya 넘어지겠어요. B tidak menerima perintah atau ajakan.']
 });
 Object.assign(moods,{
