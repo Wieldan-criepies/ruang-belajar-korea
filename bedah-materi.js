@@ -702,7 +702,7 @@ const patternBreakdowns = {
     "reason": "Akhiran lampau sudah ada pada 샀어요. 출발하기 전에 memberi titik acuan waktu."
   },
   "40a": {
-    "structure": "V-는 대신에 untuk mengganti tindakan atau menyatakan imbal balik. N 대신(에) untuk mengganti nomina.",
+    "structure": "Penggantian tindakan memakai V-는 대신에. Imbal balik juga menerima V-(으)ㄴ 대신에 untuk tindakan selesai dan A-(으)ㄴ 대신에 untuk sifat. N 대신(에) untuk mengganti nomina.",
     "context": "Cari dua pilihan, dua waktu, atau satu imbal balik. Perhatikan apakah tindakan pertama ditinggalkan atau justru menjadi bagian pertukaran.",
     "contrast": "걸어가는 대신에 버스를 탔어요 berarti bus menggantikan jalan kaki. 걸어가면서 전화했어요 berarti keduanya bersamaan.",
     "prompt": "오늘은 못 만나요. 오늘 ___ 토요일에 보기로 했어요.",

@@ -184,8 +184,8 @@ const readings = {
       "저는 차를 마시고 동생은 물을 마셔요.",
       "Saya minum teh dan adik minum air.",
       [
-        "커피는 여기서 드세요",
-        "커피는 여기서 마십시다"
+        "커피는 여기서 드시고 물은 가져가세요",
+        "커피는 여기서 마시고 물은 가져갑시다"
       ]
     ],
     [
@@ -297,7 +297,7 @@ const readings = {
   "4a": [
     [
       "773,78",
-      "VA",
+      "VAN",
       "one",
       "single",
       "report",
@@ -308,7 +308,7 @@ const readings = {
     ],
     [
       "774,78",
-      "VA",
+      "VAN",
       "one",
       "single",
       "report",
@@ -424,7 +424,7 @@ const readings = {
   "6a": [
     [
       "167",
-      "VA",
+      "VAN",
       "one",
       "single",
       "report",
@@ -435,7 +435,7 @@ const readings = {
     ],
     [
       "166",
-      "VA",
+      "VAN",
       "one",
       "single",
       "report",
@@ -529,7 +529,7 @@ const readings = {
     ],
     [
       "743",
-      "VA",
+      "VAN",
       "honor",
       "single",
       "report",
@@ -682,7 +682,7 @@ const readings = {
     ],
     [
       "172",
-      "VA",
+      "VAN",
       "free",
       "aux",
       "report",
@@ -735,7 +735,7 @@ const readings = {
   "12b": [
     [
       "752",
-      "VA",
+      "VAN",
       "either",
       "bare",
       "ban",
@@ -804,7 +804,7 @@ const readings = {
       "V",
       "listener",
       "now",
-      "order",
+      "politeOrder",
       "Mengarahkan tindakan pendengar dengan sopan",
       "창문을 여세요.",
       "Bukalah jendela.",
@@ -812,7 +812,7 @@ const readings = {
     ],
     [
       "777",
-      "VA",
+      "VAN",
       "honor",
       "honorific",
       "report",
@@ -823,7 +823,7 @@ const readings = {
     ],
     [
       "778",
-      "VA",
+      "VAN",
       "honor",
       "honorific",
       "report",
@@ -902,7 +902,7 @@ const readings = {
       "760",
       "VAN",
       "either",
-      "broad",
+      "marked",
       "both",
       "Menunjukkan pertentangan",
       "비가 오지만 같이 갑시다.",
@@ -1132,7 +1132,7 @@ const readings = {
       "754",
       "VAN",
       "either",
-      "broad",
+      "marked",
       "both",
       "Memberi alasan untuk tindakan, perintah atau ajakan",
       "길이 미끄러우니까 천천히 걸읍시다.",
@@ -1304,7 +1304,7 @@ const readings = {
     ],
     [
       "169",
-      "A",
+      "AN",
       "free",
       "aux",
       "report",
@@ -1426,7 +1426,7 @@ const readings = {
   "29b": [
     [
       "285",
-      "VA",
+      "VAN",
       "free",
       "aux",
       "prohibit",
@@ -1536,7 +1536,7 @@ const readings = {
     ],
     [
       "746",
-      "V",
+      "VA",
       "either",
       "bare",
       "both",
@@ -1696,9 +1696,9 @@ const readings = {
   "35b": [
     [
       "194",
-      "VA",
+      "VAN",
       "mod",
-      "projected",
+      "prospective",
       "both",
       "Menerangkan nomina dengan rencana atau perkiraan",
       "내일 쓸 공구를 준비하세요.",
@@ -1753,7 +1753,7 @@ const readings = {
     ],
     [
       "741",
-      "VAN",
+      "VA",
       "other",
       "guess",
       "report",
@@ -1831,7 +1831,7 @@ const readings = {
     ],
     [
       "759",
-      "A",
+      "AN",
       "same",
       "bare",
       "report",
@@ -1934,8 +1934,8 @@ const readings = {
     [
       "239",
       "V",
-      "same",
-      "ongoing",
+      "replaceAction",
+      "replaceAction",
       "both",
       "Mengganti tindakan A dengan B",
       "버스를 타는 대신에 걸어갑시다.",
@@ -1949,7 +1949,7 @@ const readings = {
       "4220",
       "VA",
       "either",
-      "relative",
+      "exchange",
       "both",
       "Menunjukkan kompensasi atau sisi penyeimbang",
       "이 방은 좁은 대신에 월세가 싸요.",
@@ -1964,17 +1964,20 @@ const readings = {
       "N",
       "free",
       "particle",
-      "report",
+      "both",
       "Mengganti benda atau orang dengan N 대신에",
       "커피 대신에 차를 마셨어요.",
       "Saya minum teh sebagai pengganti kopi.",
-      null
+      [
+        "커피 대신에 차를 드세요",
+        "커피 대신에 차를 마십시다"
+      ]
     ]
   ],
   "40b": [
     [
       "226",
-      "VAN",
+      "infer",
       "other",
       "infer",
       "report",
@@ -2028,7 +2031,7 @@ const readings = {
     ],
     [
       "119",
-      "VA",
+      "VAN",
       "either",
       "bare",
       "ban",
@@ -2107,7 +2110,7 @@ const readings = {
       "289",
       "V",
       "me",
-      "hindsight",
+      "regretPlain",
       "report",
       "Membedakan penyesalan -을걸 dari dugaan -을걸요",
       "좀 더 일찍 출발할걸.",
@@ -2164,8 +2167,8 @@ const readings = {
       "목이 아프도록 노래했어요.",
       "Saya bernyanyi sampai tenggorokan sakit.",
       [
-        "해가 지도록 기다리세요",
-        "해가 지도록 기다립시다"
+        "배가 부르도록 드세요",
+        "목이 쉬도록 응원합시다"
       ]
     ]
   ],
@@ -2258,7 +2261,7 @@ const readings = {
   "47a": [
     [
       "164",
-      "V",
+      "duration",
       "either",
       "ongoing",
       "both",
@@ -2339,7 +2342,7 @@ const readings = {
       "VAN",
       "either",
       "benefit",
-      "ban",
+      "resultOnly",
       "Mengaitkan hasil baik dengan bantuan atau keadaan yang menguntungkan",
       "동료가 도와준 덕분에 제시간에 끝냈어요.",
       "Berkat bantuan rekan, saya selesai tepat waktu.",
@@ -2363,7 +2366,7 @@ const readings = {
     ],
     [
       "252",
-      "VA",
+      "VAN",
       "mod",
       "memoryMod",
       "both",
@@ -2398,21 +2401,32 @@ const readings = {
       "먼 길 오시느라고 고생하셨어요.",
       "Anda sudah bersusah payah menempuh perjalanan jauh.",
       null
+    ],
+    [
+      "101",
+      "V",
+      "busy",
+      "busyGoal",
+      "busyGoal",
+      "Menyebut tujuan yang mendorong tindakan B",
+      "회사에 출근하느라 아침 일찍 일어났어요.",
+      "Saya bangun pagi-pagi untuk berangkat kerja.",
+      null
     ]
   ],
   "50a": [
     [
       "165",
-      "VA",
-      "same",
-      "bare",
+      "daga",
+      "transition",
+      "transition",
       "both",
       "-다가1 · Menghentikan A atau beralih ke tindakan B",
       "책을 읽다가 잠이 들었어요.",
       "Saya tertidur ketika sedang membaca.",
       [
-        "걷다가 잠깐 쉬세요",
-        "걷다가 잠깐 쉽시다"
+        "여기에서 놀다가 가라",
+        "조금 더 놀다가 집에 가자"
       ]
     ],
     [
@@ -2428,7 +2442,7 @@ const readings = {
     ],
     [
       "105",
-      "V",
+      "dagaCause",
       "same",
       "risk",
       "dagaCause",
@@ -2503,7 +2517,7 @@ const readings = {
   "51b": [
     [
       "773",
-      "VA",
+      "VAN",
       "one",
       "single",
       "report",
@@ -2514,7 +2528,7 @@ const readings = {
     ],
     [
       "774",
-      "VA",
+      "VAN",
       "listener",
       "single",
       "report",
@@ -2754,7 +2768,7 @@ const readings = {
       "2582",
       "V",
       "either",
-      "occasion",
+      "repeated",
       "both",
       "Mengulang kegiatan setiap ada kesempatan",
       "시간이 나는 대로 운동해요.",
@@ -2771,14 +2785,11 @@ const readings = {
       "V",
       "promise",
       "intent",
-      "both",
+      "requestBased",
       "Menjadikan niat pembicara dasar permintaan kepada pendengar",
       "제가 설명할 테니까 잘 들어 주세요.",
       "Saya akan menjelaskan, jadi dengarkan baik-baik.",
-      [
-        "제가 할 테니까 쉬세요",
-        "제가 예약할 테니까 같이 갑시다"
-      ]
+      null
     ],
     [
       "102500",
@@ -3050,7 +3061,7 @@ const readings = {
   "x1": [
     [
       "88577",
-      "V",
+      "purposeFormal",
       "intent",
       "purpose",
       "purpose",
@@ -3090,7 +3101,7 @@ const readings = {
       "V",
       "either",
       "ongoing",
-      "ban",
+      "resultOnly",
       "Menjelaskan gangguan yang menyertai akibat buruk",
       "옆집에서 공사하는 통에 잠을 못 잤어요.",
       "Saya tidak bisa tidur karena ada pekerjaan bangunan di sebelah.",
@@ -3101,7 +3112,7 @@ const readings = {
       "V",
       "either",
       "complete",
-      "ban",
+      "resultOnly",
       "Menyebut gangguan yang telah terjadi dengan -(으)ㄴ 통에",
       "갑자기 비가 온 통에 일정이 바뀌었어요.",
       "Jadwal berubah gara-gara tiba-tiba turun hujan.",
@@ -3152,10 +3163,10 @@ const readings = {
   "x5": [
     [
       "107",
-      "VA",
+      "VAN",
       "topicSame",
       "observedPast",
-      "report",
+      "ban",
       "Menyambung dua pengamatan berurutan",
       "아이가 문을 열더니 밖으로 나갔어요.",
       "Anak itu membuka pintu lalu keluar.",
@@ -3163,10 +3174,10 @@ const readings = {
     ],
     [
       "108",
-      "VA",
+      "VAN",
       "topicSame",
       "observedPast",
-      "report",
+      "ban",
       "Mengontraskan pengamatan dulu dan sekarang",
       "아까는 흐리더니 지금은 맑아요.",
       "Tadi mendung, sekarang cerah.",
@@ -3174,10 +3185,10 @@ const readings = {
     ],
     [
       "109",
-      "VA",
+      "VAN",
       "topicSame",
       "observedPast",
-      "report",
+      "ban",
       "Mengaitkan pengamatan dengan hasil",
       "동생이 열심히 공부하더니 시험에 합격했어요.",
       "Adik terlihat rajin belajar dan akhirnya lulus ujian.",

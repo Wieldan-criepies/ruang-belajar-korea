@@ -532,7 +532,7 @@ const grammarRules = {
       "Menunjukkan kompensasi atau sisi penyeimbang",
       "Mengganti benda atau orang dengan N 대신에"
     ],
-    "note": "V-는 대신에 menunjukkan pengganti tindakan. N 대신에 berarti “sebagai ganti N”. Saat dua kegiatan berlangsung, pilih -(으)면서."
+    "note": "Untuk penggantian, gunakan V-는 대신에. Pelaku boleh berbeda. Untuk imbal balik, A yang selesai juga dapat memakai V-(으)ㄴ 대신에. N 대신에 berarti “sebagai ganti N”. Saat dua kegiatan berlangsung, pilih -(으)면서."
   },
   "40b": {
     "functions": [
@@ -657,9 +657,10 @@ const grammarRules = {
   "49b": {
     "functions": [
       "Menjelaskan kegiatan yang menyita waktu sehingga kegiatan lain terhambat",
-      "Mengakui usaha atau kelelahan akibat suatu kegiatan"
+      "Mengakui usaha atau kelelahan akibat suatu kegiatan",
+      "Menyebut tujuan yang mendorong tindakan B"
     ],
-    "note": "Untuk aktivitas manusia di soal dasar, gunakan satu pelaku. Jangan menaruh -았/었- atau -겠- sebelum -느라고. B melaporkan akibat atau usaha. Hindari perintah dan ajakan."
+    "note": "Untuk aktivitas manusia di soal dasar, gunakan satu pelaku. Jangan menaruh -았/었- atau -겠- sebelum -느라고. B biasanya melaporkan akibat atau usaha. Dalam perluasan tujuan, B adalah langkah untuk mencapai A. K-Center melarang perintah dan ajakan di B."
   },
   "50a": {
     "functions": [
